@@ -50,6 +50,14 @@ structguy generate_features -i [path to structguy_project.conf] -n [number of th
 
 With and without hyperparameter optimization
 
+### Train StructGuy
+>[!TIP]
+>Shortcut by downloading the model from [Hugging Face](https://huggingface.co/AGress/StructGuy/blob/main/StructGuy_trained_on_goldstandard.dump)
+
+```
+structguy build_model -i [path to StructGuy_evaluation/datasets/Goldstandard/Output/goldstandard/goldstandard.structguy_project.conf] --nocv --nohpo --hp [path to StructGuy_evaluations/configs_and_parameters/structguy_hyperparameters_for_goldstandard.conf]
+```
+
 ## Predict a dataset:
 
 ### Predict ProteinGym substitutions
@@ -86,7 +94,7 @@ structman -i pg_clinvar.fasta -n [number of threads]
 
 #### Optional Step 0: Predict ProteinGym Substitutions with StructGuy
 
-Perform the steps explained in the [Prediction section](### Predict ProteinGym substitutions)
+Perform the steps explained in the [Prediction section](#Predict-ProteinGym-substitutions)
 
 #### Step 1: Call Evaluation Script
 
@@ -98,7 +106,7 @@ python generalization_vs_unsupervised_benchmark.py
 
 #### Optional Step 0: Predict ProteinGym ClinVar with StructGuy
 
-Perform the steps explained in the [Prediction section](### Predict ProteinGym ClinVar)
+Perform the steps explained in the [Prediction section](#Predict-ProteinGym-ClinVar)
 
 ### Evaluation on ProteinGym Supervised Benchmark
 
