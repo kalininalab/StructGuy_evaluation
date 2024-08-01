@@ -48,6 +48,7 @@ def main():
     script_path = os.path.abspath(sys.argv[0])
 
     script_folder = os.path.abspath(script_path.rsplit('/', 1)[0])
+    os.chdir(script_folder)
 
     local_mavedb_instance_path = os.path.abspath(f'{script_folder}/../datasets/MaveDB/')
 
@@ -86,8 +87,10 @@ def main():
     if not os.path.isdir(goldstandard_folder_path):
         os.makedirs(goldstandard_folder_path)
     outfile = f'{goldstandard_folder_path}/goldstandard.fasta'
+    unscaled_datafile = f'{goldstandard_folder_path}/unscaled_goldstandard.fasta'
     seq_file = f'{goldstandard_folder_path}/goldstandard_sequences.fasta'
     ml_dataset.write_scaled_sav_fasta(outfile, sequences_only_file = seq_file)
+    ml_dataset.write_scaled_sav_fasta(unscaled_datafile, write_unscaled = True)
 
 if __name__ == '__main__':
     main()

@@ -50,6 +50,58 @@ structguy generate_features -i [path to structguy_project.conf] -n [number of th
 
 With and without hyperparameter optimization
 
-## Predict/Evaluate a dataset:
+## Predict a dataset:
 
-bla
+### Predict ProteinGym substitutions
+
+```
+python prepare_proteingym_for_structguy.py
+```
+
+```
+structman -i proteingym_substitutions.fasta -n [number of threads]
+```
+
+```
+generate features
+```
+
+```
+predict
+```
+
+### Predict ProteinGym ClinVar
+
+```
+python prepare_clinvar_for_structguy.py
+```
+
+```
+structman -i pg_clinvar.fasta -n [number of threads]
+```
+
+## Evaluations
+
+### Generalization vs. Unsupervised ProteinGym Benchmark
+
+#### Optional Step 0: Predict ProteinGym Substitutions with StructGuy
+
+Perform the steps explained in the [Prediction section](### Predict ProteinGym substitutions)
+
+#### Step 1: Call Evaluation Script
+
+```
+python generalization_vs_unsupervised_benchmark.py
+```
+
+### Evaluation on ProteinGym ClinVar
+
+#### Optional Step 0: Predict ProteinGym ClinVar with StructGuy
+
+Perform the steps explained in the [Prediction section](### Predict ProteinGym ClinVar)
+
+### Evaluation on ProteinGym Supervised Benchmark
+
+```
+python evaluate_proteingym_clinvar.py
+```
