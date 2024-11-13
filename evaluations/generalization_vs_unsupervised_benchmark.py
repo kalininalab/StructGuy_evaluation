@@ -20,7 +20,18 @@ proteingym_subs_benchmark_dict ={
     'EVE': ('EVE', 'mutant', 'evol_indices_ensemble'),
     'TranceptEVE-L': ('TranceptEVE/TranceptEVE_L', 'mutant', 'avg_score'),
     'GEMME': ('GEMME', 'mutant', 'GEMME_score'),
-    'VESPA': ('VESPA', 'mutant', 'VESPA')
+    'VESPA': ('VESPA', 'mutant', 'VESPA'),
+    'CARP': ('CARP/carp_640M', 'mutant', 'carp_640M_score'),
+    'DeepSequence': ('DeepSequence', 'mutant', 'evol_indices_ensemble'),
+    'ESM-IF1': ('ESM-IF1', 'mutant', 'esmif1_ll'),
+    'EVmutation': ('EVmutation', 'mutant', 'prediction_independent'),
+    'MIF': ('MIF/mifst', 'mutant', 'mifst_score'),
+    'MSA_Transformer': ('MSA_Transformer', 'mutant', 'esm_msa1b_t12_100M_UR50S_ensemble'),
+    'Progen2': ('Progen2/xlarge', 'mutant', 'Progen2_score'),
+    'ProteinMPNN': ('ProteinMPNN', 'mutant', 'pmpnn_ll'),
+    'ProtSSN': ('ProtSSN', 'mutant', 'ProtSSN_ensemble'),
+    'RITA': ('RITA/xlarge', 'mutant', 'RITA_score'),
+    'Wavenet' : ('Wavenet', 'mutant', 'Wavenet_prediction')
 }
 
 
