@@ -344,7 +344,6 @@ def evaluate(conf_path, path_to_hyperparameters, path_to_features_list, split_fi
 
 def predict_supervised_splits(script_folder, path_to_reference_file, path_to_supervised_folder, outtable_file):
     path_to_hyperparameters = os.path.abspath(f'{script_folder}/../configs_and_parameters/structguy_hyperparameters_for_goldstandard.conf')
-    #path_to_hyperparameters = os.path.abspath(f'{script_folder}/../configs_and_parameters/structguy_hyperparameters_for_supervised_evaluation.conf')
     path_to_features_list = os.path.abspath(f'{script_folder}/../datasets/Goldstandard/Output/goldstandard/goldstandard_filtered_features.tsv')
 
     number_of_threads = multiprocessing.cpu_count() - 1
@@ -504,7 +503,7 @@ def main():
     outtable_file = 'supervised_evaluation.tsv'
 
     if not os.path.isfile(outtable_file):
-        predict_supervised_splits()
+        predict_supervised_splits(script_folder, path_to_reference_file, path_to_supervised_folder, outtable_file)
 
     pg_supervised_benchmark_folder = os.path.abspath(f'{script_folder}/../benchmarks/supervised')
     if not os.path.isdir(pg_supervised_benchmark_folder):
