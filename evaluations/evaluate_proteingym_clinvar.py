@@ -68,30 +68,28 @@ def main():
     path_to_structguy_predictions_on_clinvar = f'{path_to_clinvar_folder}/Output/pg_clinvar/predictions.tsv'
 
     if not os.path.isfile(path_to_structguy_predictions_on_clinvar):
-        number_of_threads = multiprocessing.cpu_count() - 1
-        conf_path = f'{path_to_clinvar_folder}/Output/pg_clinvar/pg_clinvar.structguy_project.conf'
-        model_path = os.path.abspath(f'{script_folder}/../datasets/Goldstandard/Output/goldstandard/StructGuy_trained_on_goldstandard.dump')
-        mean_roc_auc, y_true, y_pred = test(conf_path, model_path, number_of_threads = number_of_threads)
-    else:
-        predicted_effect_dict = parse_predictions_table(path_to_structguy_predictions_on_clinvar)
-        true_effect_dict = parse_pg_clinvar(f'{path_to_clinvar_folder}/clinical_ProteinGym_substitutions')
 
-        true_int_values = []
-        pred_values = []
-        sample_id_list = []
-        for prot_id in true_effect_dict:
-            for aac in true_effect_dict[prot_id]:
-                label = true_effect_dict[prot_id][aac]
-                if label == 'Benign':
-                    int_value = 1
-                else:
-                    int_value = 0
+        path_to_structguy_predictions_on_clinvar = os.path.abspath(f'{script_folder}/../benchmarks/proteingym_clinical_substitutions_predicted_by_structguy.tsv.gz')
 
-                true_int_values.append(int_value)
-                pred_values.append(predicted_effect_dict[prot_id][aac])
-                sample_id_list.append((prot_id, aac))
+    predicted_effect_dict = parse_predictions_table(path_to_structguy_predictions_on_clinvar)
+    true_effect_dict = parse_pg_clinvar(f'{path_to_clinvar_folder}/clinical_ProteinGym_substitutions')
 
-        _, mean_roc_auc = calc_protein_wise_corr(true_int_values, pred_values, sample_id_list, roc_auc_score, mono_return_score_function = True)
+    true_int_values = []
+    pred_values = []
+    sample_id_list = []
+    for prot_id in true_effect_dict:
+        for aac in true_effect_dict[prot_id]:
+            label = true_effect_dict[prot_id][aac]
+            if label == 'Benign':
+                int_value = 1
+            else:
+                int_value = 0
+
+            true_int_values.append(int_value)
+            pred_values.append(predicted_effect_dict[prot_id][aac])
+            sample_id_list.append((prot_id, aac))
+
+    _, mean_roc_auc = calc_protein_wise_corr(true_int_values, pred_values, sample_id_list, roc_auc_score, mono_return_score_function = True)
 
 
     print(f'Average ROC AUC of StructGuy on ProteinGym Clinical Variants Track: {mean_roc_auc}')
