@@ -170,7 +170,7 @@ Call the StructGuy prediction pipeline:
 structguy predict -i Output/proteingym_substitutions/proteingym_substitutions.structguy_project.conf -m [path to model.dump file]
 ```
 
-### Predict ProteinGym ClinVar
+### Predict ProteinGym Clinical Substitutions
 
 >[!NOTE]
 >This section describes the preparations necessary for the "Application to ProteinGym clinical substitutions" evaluation from the paper.
@@ -244,7 +244,7 @@ This will generate the `generalization_vs_unsupervised.tsv` and `generalization_
 
 #### Optional Step 0: Predict ProteinGym Clinical Substitutions with StructGuy
 
-Perform the steps explained in the [Prediction section](#Predict-ProteinGym-ClinVar)
+Perform the steps explained in the [Prediction section](#Predict-ProteinGym-Clinical-Substitutions)
 
 >[!NOTE]
 >If successfully applied, this step generates the `StructGuy_evaluation/datasets/ProteinGym_ClinVar/Output/pg_clinvar/predictions.tsv` file and is used as basis for the evaluation.
@@ -262,3 +262,18 @@ This will print the average protein-wise AUC value for the predictions from Stru
 
 ### Evaluation on ProteinGym Supervised Benchmark
 
+>[!NOTE]
+>This section corresponds to the "Comparison to supervised models from the ProteinGym benchmark" evaluation from the paper.
+
+Go to the `StructGuy_evaluation/evaluations/` directory and call:
+
+```
+python supervised_benchmark.py [overwrite]
+```
+
+* When called without `overwrite` the precalculated results from `StructGuy_evaluation/evaluations/supervised_evalution.tsv` are taken.
+* When called with `overwrite` the complete supervised benchmark gets repeated and overwrites `StructGuy_evaluation/evaluations/supervised_evalution.tsv` in the process.
+>[!WARNING]
+>Calling this with overwrite will train and test 3255 individual models and is therefor computationally expensive.
+
+The script will generate the `StructGuy_evaluation/evaluations/supervised_benchmark_mean_rhos.tsv` file that contains the results for the benchmark.
