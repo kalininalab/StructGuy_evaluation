@@ -543,5 +543,8 @@ def main(overwrite):
     f.close()
 
 if __name__ == '__main__':
-    overwrite = sys.argv[1] == 'overwrite'
+    if len(sys.argv) > 1:
+        overwrite = sys.argv[1] == 'overwrite'
+    else:
+        overwrite = False
     main(overwrite)
