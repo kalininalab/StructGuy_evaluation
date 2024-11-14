@@ -480,7 +480,7 @@ def parse_outtable(path_to_table):
     return structguy_performance_dict
 
 
-def main():
+def main(overwrite):
     script_path = os.path.abspath(sys.argv[0])
 
     script_folder = os.path.abspath(script_path.rsplit('/', 1)[0])
@@ -502,7 +502,7 @@ def main():
 
     outtable_file = 'supervised_evaluation.tsv'
 
-    if not os.path.isfile(outtable_file):
+    if not os.path.isfile(outtable_file) or overwrite:
         predict_supervised_splits(script_folder, path_to_reference_file, path_to_supervised_folder, outtable_file)
 
     pg_supervised_benchmark_folder = os.path.abspath(f'{script_folder}/../benchmarks/supervised')
@@ -543,4 +543,5 @@ def main():
     f.close()
 
 if __name__ == '__main__':
-    main()
+    overwrite = sys.argv[1] == 'overwrite'
+    main(overwrite)
