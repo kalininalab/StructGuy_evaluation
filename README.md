@@ -26,7 +26,7 @@ git clone https://github.com/AlexanderGress/MaveTools.git
 ```
 This will create a directory called `MaveTools` in the current directory, here call the pip installation while having the StructMAn/StructGuy conda environment active (`conda activate [environment name (i.e. structman)]`):
 ```
-pip install Mavetools/
+pip install MaveTools/
 ```
 
 ### Step 2: Run the goldstandard dataset generation script
