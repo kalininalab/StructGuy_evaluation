@@ -74,11 +74,12 @@ def main():
         #    continue
         dms_filename = words[1]
         wt_sequence = words[5]
+        function_type = words[44]
         seq_map[dms_id] = wt_sequence
             
-        outlines.append(f'>{dms_id}\n')
+        outlines.append(f'>{dms_id} <function_type={function_type}\n')
 
-        path_to_dms_file = f'{proteingym_folder}/{dms_filename}'
+        path_to_dms_file = f'{proteingym_folder}/DMS_ProteinGym_substitutions/{dms_filename}'
         score_dict = load_protein_gym_scores(path_to_dms_file)
 
         for aac in score_dict:
