@@ -1,0 +1,39 @@
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy/predictions_by_goldstandard_strict_v5_2_df_legacy_ot.tsv
+Added 30 identical sequence aliases to the StructGuy predictions
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions/predictions_by_goldstandard_strict_v5_2_df_deep_ot_hp-hp_nov_04_2026_trained-2026-11-12_1233.tsv
+Added 14 identical sequence aliases to the StructGuy predictions
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions/predictions_by_goldstandard_strict_v5_2_df_deep_ot_hp-hp_for_ptt_xgb_trained-2026-11-12_1010.tsv
+Added 14 identical sequence aliases to the StructGuy predictions
+Call of calculate_proteingym_performance: prot_wise_pred_folder='/wibicomfs/STBS/alex/StructGuy_evaluation/benchmarks/zeroshot/' mutant_label='mutant' effect_label='TranceptEVE_L'
+Call of calculate_proteingym_performance: prot_wise_pred_folder='/wibicomfs/STBS/alex/StructGuy_evaluation/benchmarks/zeroshot/' mutant_label='mutant' effect_label='GEMME'
+Call of calculate_proteingym_performance: prot_wise_pred_folder='/wibicomfs/STBS/alex/StructGuy_evaluation/benchmarks/zeroshot/' mutant_label='mutant' effect_label='VespaG'
+Call of calculate_proteingym_performance: prot_wise_pred_folder='/wibicomfs/STBS/alex/StructGuy_evaluation/benchmarks/zeroshot/' mutant_label='mutant' effect_label='ESM1b'
+Call of calculate_proteingym_performance: prot_wise_pred_folder='/wibicomfs/STBS/alex/StructGuy_evaluation/benchmarks/zeroshot/' mutant_label='mutant' effect_label='VenusREM'
+Call of calculate_proteingym_performance: prot_wise_pred_folder='/wibicomfs/STBS/alex/StructGuy_evaluation/benchmarks/zeroshot/' mutant_label='mutant' effect_label='ESCOTT'
+Call of calculate_proteingym_performance: prot_wise_pred_folder='/wibicomfs/STBS/alex/StructGuy_evaluation/benchmarks/zeroshot/' mutant_label='mutant' effect_label='PoET'
+Call of calculate_proteingym_performance: prot_wise_pred_folder='/wibicomfs/STBS/alex/StructGuy_evaluation/benchmarks/zeroshot/' mutant_label='mutant' effect_label='SaProt_650M_AF2'
+Call of calculate_proteingym_performance: prot_wise_pred_folder='/wibicomfs/STBS/alex/StructGuy_evaluation/benchmarks/zeroshot/' mutant_label='mutant' effect_label='EVE_single'
+Call of calculate_proteingym_performance: prot_wise_pred_folder='/wibicomfs/STBS/alex/StructGuy_evaluation/benchmarks/zeroshot/' mutant_label='mutant' effect_label='ProSST-4096'
+Common DMS assays: 187
+Model	N DMS	Mean rho	Median rho	Mean of function-type means	Wins vs legacy
+StructGuy legacy (Oct 12 code, hp_for_ptt_xgb)	187	0.5084	0.5086	0.4711	-
+StructGuy current (hp_nov_04_2026)	187	0.5439	0.5635	0.5147	145
+StructGuy current (hp_for_ptt_xgb)	187	0.5542	0.5712	0.5220	162
+TranceptEVE-L	187	0.4767	0.4814	0.4520	85
+GEMME	187	0.4806	0.4953	0.4569	83
+VespaG	187	0.4840	0.4931	0.4629	81
+ESM1b	187	0.4279	0.4564	0.4118	64
+VenusREM	187	0.5391	0.5524	0.5234	110
+ESCOTT	187	0.5048	0.5174	0.4792	93
+PoET	187	0.4941	0.5012	0.4733	88
+SaProt	187	0.4758	0.5176	0.4636	90
+EVE	187	0.4577	0.4702	0.4246	64
+ProSST	187	0.5170	0.5440	0.5124	88
+
+Per function type (mean rho over common DMS):
+Function Type	N	StructGuy legacy (Oct 12 code, hp_for_ptt_xgb)	StructGuy current (hp_nov_04_2026)	StructGuy current (hp_for_ptt_xgb)
+Activity	33	0.4726	0.5288	0.5359
+Binding	9	0.3623	0.3795	0.3872
+Expression	7	0.4551	0.5415	0.5394
+OrganismalFitness	72	0.4512	0.4835	0.4937
+Stability	66	0.6142	0.6401	0.6537

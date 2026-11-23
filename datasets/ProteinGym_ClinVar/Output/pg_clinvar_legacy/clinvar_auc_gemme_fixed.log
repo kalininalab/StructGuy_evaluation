@@ -1,0 +1,13 @@
+We instead now recommend building your command line and invoking it directly
+predictions_by_goldstandard_strict_v5_2_df_legacy_ot.tsv
+  variants: 62727 of 62727 (missing 0), proteins: 2525
+  mean protein-wise ROC AUC: 0.8796  pooled ROC AUC: 0.8808
+failed_runs/gemme_broken/predictions_by_goldstandard_strict_v5_2_df_legacy_ot.tsv
+  variants: 62727 of 62727 (missing 0), proteins: 2525
+  mean protein-wise ROC AUC: 0.8538  pooled ROC AUC: 0.8518
+../pg_clinvar/predictions_by_goldstandard_strict_ptt.tsv
+  variants: 62727 of 62727 (missing 0), proteins: 2525
+  mean protein-wise ROC AUC: 0.8331  pooled ROC AUC: 0.8480
+../pg_clinvar/predictions_by_goldstandard_strict_v5_df_ot.tsv
+  variants: 62727 of 62727 (missing 0), proteins: 2525
+  mean protein-wise ROC AUC: 0.9043  pooled ROC AUC: 0.9262

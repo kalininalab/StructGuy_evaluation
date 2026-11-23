@@ -1,0 +1,31 @@
+Model Name	Model Type	Average AUC	Trained on ClinVar	Meta trained on ClinVar	Trained on Clinical Outcome
+ClinPred	Supervised Meta	0.981	True	False	True
+MetaRNN	Supervised Meta	0.977	True	True	True
+BayesDel (addAF)	Supervised Meta	0.972	True	False	True
+VEST4	Supervised	0.929	False	False	True
+REVEL	Supervised Meta	0.928	False	True	True
+BayesDel (noAF)	Supervised Meta	0.925	True	True	True
+VARITY (R)	Supervised	0.921	True	False	True
+TranceptEVE	Unsupervised	0.92	False	False	False
+GEMME	Unsupervised	0.919	False	False	False
+VARITY (ER)	Supervised	0.918	True	False	True
+EVE	Unsupervised	0.917	False	False	False
+gMVP	Supervised	0.914	True	False	True
+CADD	Supervised	0.905	False	False	True
+PolyPhen2 (HVAR)	Supervised	0.896	False	False	True
+DEOGEN2	Supervised	0.894	False	False	True
+ESM-1b	Unsupervised	0.892	False	False	False
+PROVEAN	Unsupervised	0.886	False	False	False
+MPC	Supervised	0.881	False	False	True
+StructGuy	Supervised	0.88	False	False	False
+PolyPhen2 (HDIV)	Supervised	0.879	False	False	True
+SIFT	Unsupervised	0.878	False	False	False
+SIFT4G	Unsupervised	0.877	False	False	False
+MutationAssessor	Unsupervised	0.877	False	False	False
+MutPred	Supervised	0.875	False	False	True
+PrimateAI	Unsupervised	0.855	False	False	False
+LIST-S2	Unsupervised	0.842	False	False	False
+MutationTaster	Supervised	0.816	True	False	True
+DANN	Supervised	0.812	False	False	True
+LRT	Unsupervised	0.805	False	False	False
+FATHMM	Supervised	0.723	False	False	True

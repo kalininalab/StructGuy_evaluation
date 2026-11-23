@@ -65,7 +65,7 @@ def main():
 
     path_to_clinvar_folder = os.path.abspath(f'{script_folder}/../datasets/ProteinGym_ClinVar')
 
-    path_to_structguy_predictions_on_clinvar = f'{path_to_clinvar_folder}/Output/pg_clinvar/predictions_by_goldstandard_strict_ptt.tsv'
+    path_to_structguy_predictions_on_clinvar = f'{path_to_clinvar_folder}/Output/pg_clinvar/predictions_by_goldstandard_strict_v5_df_ot.tsv'
 
     if not os.path.isfile(path_to_structguy_predictions_on_clinvar):
 

@@ -124,8 +124,8 @@ def calculate_sequence_identity_based_subsets(dataset_file_a, dataset_file_b, ta
 
         alc = init_bp_aligner_class()
 
-        reduced_lists = {}
-        reduced_lists_old = {}
+        reduced_lists = {-1.0: []}
+        reduced_lists_old = {-1.0: []}
 
         seq_id_map = {}
 
@@ -143,6 +143,9 @@ def calculate_sequence_identity_based_subsets(dataset_file_a, dataset_file_b, ta
                 if seq_id is not None:
                     if seq_id > max_seq_id:
                         max_seq_id = seq_id
+
+            reduced_lists[-1.0].append(prot_id_a)
+            reduced_lists_old[-1.0].append(prot_id_a)
 
             for threshold in thresholds:
                 if threshold not in reduced_lists:
@@ -180,6 +183,8 @@ def calculate_sequence_identity_based_subsets(dataset_file_a, dataset_file_b, ta
         f.close()
 
     file_dict = {}
+
+    thresholds.append(-1.0)
 
     for threshold in thresholds:
         filename = f'{target_folder}/{dataset_label_a}_minus_{dataset_label_b}_sequence_identity_threshold_{int(threshold*100)}.txt'
@@ -371,7 +376,56 @@ def calculate_alphamissense_performance(alphamissense_supplementary_table, true_
 
     return prot_wise_spearmans, old_pg_prots
 
-def calculate_structguy_performance(structguy_predictions_file, true_values_dict):
+def add_identical_sequence_aliases(score_dict, path_to_dataset_fasta, tagged_score_dict = None):
+
+    """
+    StructMAN merges input entries with identical sequences into one protein, so for such a group only one DMS id appears in the predictions.
+    Lets every DMS id of the group point to the predictions of the represented DMS id, such that each assay gets evaluated against its own ground truth.
+    """
+
+    seq_map = parseFasta(path_to_dataset_fasta)
+
+    seq_groups = {}
+    function_types = {}
+    for entry in seq_map:
+        dms_id = entry.split()[0]
+        if 'function_type=' in entry:
+            function_types[dms_id] = entry.split('function_type=', 1)[1].split()[0]
+        seq = seq_map[entry]
+        if seq not in seq_groups:
+            seq_groups[seq] = []
+        seq_groups[seq].append(dms_id)
+
+    n_aliases = 0
+
+    # A merged protein whose input entries carry different function types gets one prediction per function type,
+    # under the id '<represented DMS id>|function_type=<type>'. Every DMS id of the group takes the predictions of its own function type.
+    if tagged_score_dict is not None and len(tagged_score_dict) > 0:
+        n_tagged = 0
+        for seq in seq_groups:
+            for dms_id in seq_groups[seq]:
+                if dms_id in score_dict or dms_id not in function_types:
+                    continue
+                for represented_id in seq_groups[seq]:
+                    key = (represented_id, function_types[dms_id])
+                    if key in tagged_score_dict:
+                        score_dict[dms_id] = tagged_score_dict[key]
+                        n_tagged += 1
+                        break
+        print(f'Assigned function type specific predictions to {n_tagged} DMS ids ({len(tagged_score_dict)} tagged prediction groups)')
+
+    for seq in seq_groups:
+        represented = [dms_id for dms_id in seq_groups[seq] if dms_id in score_dict]
+        if len(represented) == 0:
+            continue
+        for dms_id in seq_groups[seq]:
+            if dms_id not in score_dict:
+                score_dict[dms_id] = score_dict[represented[0]]
+                n_aliases += 1
+
+    print(f'Added {n_aliases} identical sequence aliases to the StructGuy predictions')
+
+def calculate_structguy_performance(structguy_predictions_file, true_values_dict, path_to_dataset_fasta = None):
     prot_wise_spearmans = {}
     print(f'Call of calculate_structguy_performance: {structguy_predictions_file}')
     label_dict = {}
@@ -389,6 +443,7 @@ def calculate_structguy_performance(structguy_predictions_file, true_values_dict
         f.close()
 
     score_dict = {}
+    tagged_score_dict = {}
 
     for line in lines[1:]:
         words = line.split('\t')
@@ -396,13 +451,20 @@ def calculate_structguy_performance(structguy_predictions_file, true_values_dict
         aac = words[1]
 
         score = float(words[2])
+        if '|function_type=' in dms_id:
+            dms_id, function_type_tag = dms_id.split('|function_type=', 1)
+            target_dict = tagged_score_dict.setdefault((dms_id, function_type_tag), {})
+        else:
+            target_dict = score_dict.setdefault(dms_id, {})
         if aac in score_dict:
             print(f'Double AAC {aac} in {dms_id}')
-        if dms_id not in score_dict:
-            score_dict[dms_id] = {}
-        score_dict[dms_id][aac] = score
+        target_dict[aac] = score
 
-        
+    if path_to_dataset_fasta is not None:
+        add_identical_sequence_aliases(score_dict, path_to_dataset_fasta, tagged_score_dict = tagged_score_dict)
+    elif len(tagged_score_dict) > 0:
+        print(f'Warning: {len(tagged_score_dict)} function type tagged prediction groups are ignored, since no dataset fasta is given')
+
     error_count = 0
 
     sav_score_dict = {}
@@ -614,26 +676,30 @@ def calculate_proteingym_performance(prot_wise_pred_folder, mutant_label, effect
     return prot_wise_spearmans, label_dict, sav_score_dict
 
 
-def create_model_mave_corr_matrix(model_performance_dict, protein_ids, outfile):
+def create_model_mave_corr_matrix(model_performance_dict, outfile, sav_outfile):
     model_id_list = list(model_performance_dict.keys())
     model_tab_string = '\t'.join(model_id_list)
     header = f'\t{model_tab_string}\n'
     outlines = [header]
+    sav_outlines = [header]
     dms_id_lists = {}
     for function_type in model_performance_dict[model_id_list[0]][0]:
         dms_id_lists[function_type] = list(model_performance_dict[model_id_list[0]][0][function_type].keys())
 
     line_precursors = []
+    sav_line_precursors = []
+    
     for model_id in model_performance_dict:
         line_count = 0
         for function_type in model_performance_dict[model_id][0]:
             for dms_id in dms_id_lists[function_type]:
-                if dms_id not in protein_ids:
-                    continue
+                
                 spear, sav_spear, msav_spear = model_performance_dict[model_id][0][function_type][dms_id]
                 if len(line_precursors) == line_count:
                     line_precursors.append([dms_id])
-                line_precursors[line_count].append(str(sav_spear))
+                    sav_line_precursors.append([dms_id])
+                line_precursors[line_count].append(str(spear))
+                sav_line_precursors[line_count].append(str(sav_spear))
                 line_count += 1
                 
     for line_precursor in line_precursors:
@@ -642,6 +708,14 @@ def create_model_mave_corr_matrix(model_performance_dict, protein_ids, outfile):
 
     f = open(outfile, 'w')
     f.write(''.join(outlines))
+    f.close()
+
+    for sav_line_precursor in sav_line_precursors:
+            tab_string = '\t'.join(sav_line_precursor)
+            sav_outlines.append(f'{tab_string}\n')
+    
+    f = open(sav_outfile, 'w')
+    f.write(''.join(sav_outlines))
     f.close()
 
 def main():
@@ -664,12 +738,12 @@ def main():
     if len(sys.argv) > 1:
         structguy_predictions_file = sys.argv[1]
     else:
-        structguy_predictions_file = os.path.abspath(f'{script_folder}/../datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions/predictions_by_goldstandard_strict_ot.tsv')
+        structguy_predictions_file = os.path.abspath(f'{script_folder}/../datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions/predictions_by_goldstandard_strict_v5_df_ot.tsv')
         if not os.path.isfile(structguy_predictions_file):
             structguy_predictions_file = os.path.abspath(f'{script_folder}/../benchmarks/proteingym_substitutions_predicted_by_structguy.tsv.gz')
 
-        structguy_strict_predictions_file = os.path.abspath(f'{script_folder}/../datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions/predictions_by_goldstandard_strict_ptt.tsv')
-        structguy_random_split_predictions_file = os.path.abspath(f'{script_folder}/../datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions/predictions_by_goldstandard_strict_random_split.tsv')
+        #structguy_strict_predictions_file = os.path.abspath(f'{script_folder}/../datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions/predictions_by_goldstandard_strict_ot.tsv')
+        #structguy_random_split_predictions_file = os.path.abspath(f'{script_folder}/../datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions/predictions_by_goldstandard_strict_random_split.tsv')
 
 
 
@@ -689,20 +763,23 @@ def main():
         model_performance_dict[model_name] = prot_wise_spearmans, label_dict
         sav_score_dicts[model_name] = sav_score_dict
 
-    structguy_protwise_spearmans, label_dict, sav_score_dict = calculate_structguy_performance(structguy_predictions_file, true_values_dict)
-    model_performance_dict['StructGuy ot'] = structguy_protwise_spearmans, label_dict
-
-    structguy_protwise_spearmans, label_dict, sav_score_dict = calculate_structguy_performance(structguy_strict_predictions_file, true_values_dict)
-    model_performance_dict['StructGuy ptt'] = structguy_protwise_spearmans, label_dict
+    proteingym_dataset_fasta = os.path.abspath(f'{script_folder}/../datasets/proteingym_substitutions_for_structguy/proteingym_substitutions.fasta')
+    structguy_protwise_spearmans, label_dict, sav_score_dict = calculate_structguy_performance(structguy_predictions_file, true_values_dict, path_to_dataset_fasta = proteingym_dataset_fasta)
+    model_performance_dict['StructGuy'] = structguy_protwise_spearmans, label_dict
     sav_score_dicts['StructGuy'] = sav_score_dict
+
+    #structguy_protwise_spearmans, label_dict, sav_score_dict = calculate_structguy_performance(structguy_strict_predictions_file, true_values_dict)
+    #model_performance_dict['StructGuy ptt'] = structguy_protwise_spearmans, label_dict
+    #sav_score_dicts['StructGuy'] = sav_score_dict
 
     calc_model_correlations(sav_score_dicts, os.path.abspath(f'{script_folder}/model_correlations.tsv'))
 
     #structguy_protwise_spearmans, label_dict = calculate_structguy_performance(structguy_random_split_predictions_file, true_values_dict)
     #model_performance_dict['StructGuy Random Split'] = structguy_protwise_spearmans, label_dict
 
-    alphamissense_protwise_spearmans, old_pg_prots = calculate_alphamissense_performance(alphamissense_supplementary_table, true_values_dict)
+    #alphamissense_protwise_spearmans, old_pg_prots = calculate_alphamissense_performance(alphamissense_supplementary_table, true_values_dict)
 
+    """
     dataset_file_a = os.path.abspath(f'{script_folder}/../datasets/proteingym_substitutions_for_structguy/proteingym_substitutions.fasta')
     dataset_file_b = os.path.abspath(f'{script_folder}/../datasets/Goldstandard/Output/goldstandard/goldstandard.protein_sequences.fasta')
 
@@ -719,160 +796,142 @@ def main():
     #threshold_filename_dict.update(calculate_sequence_identity_based_subsets(dataset_file_a, dataset_file_b, subsets_folder, old_pg_prots, dataset_label_a = 'ProteinGym', dataset_label_b = 'goldstandard_strict', return_only_file_names = return_only_file_names, label_add='_strict'))
     threshold_filename_dict = calculate_sequence_identity_based_subsets(dataset_file_a, dataset_file_b, subsets_folder, old_pg_prots, dataset_label_a = 'ProteinGym', dataset_label_b = 'goldstandard_strict', return_only_file_names = return_only_file_names)
 
+    """
+    
+    outfile = os.path.abspath(f'{script_folder}/generalization_vs_unsupervised.tsv')
 
-    outfiles = [(os.path.abspath(f'{script_folder}/generalization_vs_unsupervised.tsv'), False),]
-#                (os.path.abspath(f'{script_folder}/generalization_vs_unsupervised_old_pg.tsv'), True)]
+    outlines = ['Sequence Identity Threshold\tModel\tFunction Type\tNumber of Proteins\tRho SAVS\tRho MSAVs\tRho Total\n']
 
-    for outfile, old_pg in outfiles:
-        outlines = ['Sequence Identity Threshold\tModel\tFunction Type\tNumber of Proteins\tRho SAVS\tRho MSAVs\tRho Total\n']
-        for sequence_id_threshold in threshold_filename_dict:
-            protein_id_file = threshold_filename_dict[sequence_id_threshold]
-            #print(f'Calculating performance on {protein_id_file}')
-            protein_ids = parse_reduced_ids(protein_id_file)
+    create_model_mave_corr_matrix(model_performance_dict, os.path.abspath(f'{script_folder}/model_dms_corr_matrix.tsv'), os.path.abspath(f'{script_folder}/model_dms_sav_corr_matrix.tsv'))
 
-            create_model_mave_corr_matrix(model_performance_dict, protein_ids, os.path.abspath(f'{script_folder}/model_dms_corr_matrix_{sequence_id_threshold}.tsv'))
+    candidate_dict = {}
+    correct_model_dict = {}
 
-            if old_pg:
-                model_performance_dict['AlphaMissense'] = alphamissense_protwise_spearmans, {}
-
-            candidate_dict = {}
-            correct_model_dict = {}
-
-            model_id_of_interest = 'StructGuy ot'
-            if sequence_id_threshold.count('strict') > 0:
-                model_id_of_interest = 'StructGuy (strict)'
-
-            for model_id in model_performance_dict:
-                spears = {}
-                sav_spears = {}
-                msav_spears = {}
-                #print(f'{model_id}\n{model_performance_dict[model_id][1]}')
-                if model_id != 'AlphaMissense':
-                    if model_id != model_id_of_interest:
-                        for dms_id in model_performance_dict[model_id][1]:
-                            if dms_id not in protein_ids:
-                                continue
-                            for mut_id in model_performance_dict[model_id][1][dms_id]:
-                                label, pred_label = model_performance_dict[model_id][1][dms_id][mut_id]
-                                if label == 'Very False' or label == 'Ok False':
-                                    if (dms_id, mut_id) not in correct_model_dict:
-                                        correct_model_dict[(dms_id, mut_id)] = []
-                                    if (dms_id, mut_id) not in candidate_dict:
-                                        candidate_dict[(dms_id, mut_id)] = 1
-                                    else:
-                                        candidate_dict[(dms_id, mut_id)] += 1
-                                else:
-                                    if (dms_id, mut_id) not in candidate_dict:
-                                        candidate_dict[(dms_id, mut_id)] = 0
-                                        
-                                    if (dms_id, mut_id) not in correct_model_dict:
-                                        correct_model_dict[(dms_id, mut_id)] = [model_id]
-                                    else:
-                                        correct_model_dict[(dms_id, mut_id)].append(model_id)
+    model_id_of_interest = 'StructGuy'
+    
+    for model_id in model_performance_dict:
+        spears = {}
+        sav_spears = {}
+        msav_spears = {}
+        #print(f'{model_id}\n{model_performance_dict[model_id][1]}')
+        
+        if model_id != model_id_of_interest:
+            for dms_id in model_performance_dict[model_id][1]:
+                
+                for mut_id in model_performance_dict[model_id][1][dms_id]:
+                    label, pred_label = model_performance_dict[model_id][1][dms_id][mut_id]
+                    if label == 'Very False' or label == 'Ok False':
+                        if (dms_id, mut_id) not in correct_model_dict:
+                            correct_model_dict[(dms_id, mut_id)] = []
+                        if (dms_id, mut_id) not in candidate_dict:
+                            candidate_dict[(dms_id, mut_id)] = 1
+                        else:
+                            candidate_dict[(dms_id, mut_id)] += 1
                     else:
-                        for dms_id in model_performance_dict[model_id][1]:
-                            if dms_id not in protein_ids:
-                                continue
-                            for mut_id in model_performance_dict[model_id][1][dms_id]:
-                                label, pred_label = model_performance_dict[model_id][1][dms_id][mut_id]
-                                if label == 'Good True' and pred_label == 'E':
-                                    try:
-                                        candidate_dict[(dms_id, mut_id)] += 200
-                                    except KeyError:
-                                        candidate_dict[(dms_id, mut_id)] = 200
-                                elif label == 'Good True':
-                                    try:
-                                        candidate_dict[(dms_id, mut_id)] += 100
-                                    except KeyError:
-                                        candidate_dict[(dms_id, mut_id)] = 100
+                        if (dms_id, mut_id) not in candidate_dict:
+                            candidate_dict[(dms_id, mut_id)] = 0
+                            
+                        if (dms_id, mut_id) not in correct_model_dict:
+                            correct_model_dict[(dms_id, mut_id)] = [model_id]
+                        else:
+                            correct_model_dict[(dms_id, mut_id)].append(model_id)
+        else:
+            for dms_id in model_performance_dict[model_id][1]:
+                
+                for mut_id in model_performance_dict[model_id][1][dms_id]:
+                    label, pred_label = model_performance_dict[model_id][1][dms_id][mut_id]
+                    if label == 'Good True' and pred_label == 'E':
+                        try:
+                            candidate_dict[(dms_id, mut_id)] += 200
+                        except KeyError:
+                            candidate_dict[(dms_id, mut_id)] = 200
+                    elif label == 'Good True':
+                        try:
+                            candidate_dict[(dms_id, mut_id)] += 100
+                        except KeyError:
+                            candidate_dict[(dms_id, mut_id)] = 100
 
 
-                for function_type in model_performance_dict[model_id][0]:
-                    if function_type not in spears:
-                        spears[function_type] = []
-                        sav_spears[function_type] = []
-                        msav_spears[function_type] = []
-                    for dms_id in model_performance_dict[model_id][0][function_type]:
-                        if dms_id not in protein_ids:
-                            continue
-                        if old_pg:
-                            if dms_id not in old_pg_prots:
-                                continue
-                        if dms_id in model_performance_dict[model_id][0][function_type]:
-                            spear, sav_spear, msav_spear = model_performance_dict[model_id][0][function_type][dms_id]
-                            spears[function_type].append(spear)
-                            if sav_spear is not None:
-                                sav_spears[function_type].append(sav_spear)
-                            if msav_spear is not None:
-                                msav_spears[function_type].append(msav_spear)
-                f_mean_spears = []
-                f_mean_sav_spears = []
-                f_mean_msav_spears = []
-                total_number_of_proteins = 0
-                for function_type in spears:
-                    f_spears = spears[function_type]
-                    f_sav_spears = sav_spears[function_type]
-                    f_msav_spears = msav_spears[function_type]
-                    if len(f_spears) > 0:
-                        f_mean_spear = sum(f_spears)/len(f_spears)
-                        f_mean_spears.append(f_mean_spear)
-                    else:
-                        f_mean_spear = None
-                    if len(f_sav_spears) > 0:
-                        f_mean_sav_spear = sum(f_sav_spears)/len(f_sav_spears)
-                        f_mean_sav_spears.append(f_mean_sav_spear)
-                    else:
-                        f_mean_sav_spear = None
-                    if len(f_msav_spears) > 0:
-                        f_mean_msav_spear = sum(f_msav_spears)/len(f_msav_spears)
-                        f_mean_msav_spears.append(f_mean_msav_spear)
-                    else:
-                        f_mean_msav_spear = None
-                    #print(f'Avg Spearmans {model_id} {function_type}: {f_mean_spear}, Only SAVS: {f_mean_sav_spear}, Only MSAVS: {f_mean_msav_spear}, Number of Proteins: {len(spears[function_type])}')
-                    outlines.append(f'{sequence_id_threshold}\t{model_id}\t{function_type}\t{len(spears[function_type])}\t{f_mean_sav_spear}\t{f_mean_msav_spear}\t{f_mean_spear}\n')
-                    total_number_of_proteins += len(spears[function_type])
-                    
+        for function_type in model_performance_dict[model_id][0]:
+            if function_type not in spears:
+                spears[function_type] = []
+                sav_spears[function_type] = []
+                msav_spears[function_type] = []
+            for dms_id in model_performance_dict[model_id][0][function_type]:
+                
+                
+                if dms_id in model_performance_dict[model_id][0][function_type]:
+                    spear, sav_spear, msav_spear = model_performance_dict[model_id][0][function_type][dms_id]
+                    spears[function_type].append(spear)
+                    if sav_spear is not None:
+                        sav_spears[function_type].append(sav_spear)
+                    if msav_spear is not None:
+                        msav_spears[function_type].append(msav_spear)
+        f_mean_spears = []
+        f_mean_sav_spears = []
+        f_mean_msav_spears = []
+        total_number_of_proteins = 0
+        for function_type in spears:
+            f_spears = spears[function_type]
+            f_sav_spears = sav_spears[function_type]
+            f_msav_spears = msav_spears[function_type]
+            if len(f_spears) > 0:
+                f_mean_spear = sum(f_spears)/len(f_spears)
+                f_mean_spears.append(f_mean_spear)
+            else:
+                f_mean_spear = None
+            if len(f_sav_spears) > 0:
+                f_mean_sav_spear = sum(f_sav_spears)/len(f_sav_spears)
+                f_mean_sav_spears.append(f_mean_sav_spear)
+            else:
+                f_mean_sav_spear = None
+            if len(f_msav_spears) > 0:
+                f_mean_msav_spear = sum(f_msav_spears)/len(f_msav_spears)
+                f_mean_msav_spears.append(f_mean_msav_spear)
+            else:
+                f_mean_msav_spear = None
+            #print(f'Avg Spearmans {model_id} {function_type}: {f_mean_spear}, Only SAVS: {f_mean_sav_spear}, Only MSAVS: {f_mean_msav_spear}, Number of Proteins: {len(spears[function_type])}')
+            outlines.append(f'\t{model_id}\t{function_type}\t{len(spears[function_type])}\t{f_mean_sav_spear}\t{f_mean_msav_spear}\t{f_mean_spear}\n')
+            total_number_of_proteins += len(spears[function_type])
+            
 
-                if len(sav_spears) > 0:
-                    try:
-                        mean_sav_spear = abs(sum(f_mean_sav_spears)/len(f_mean_sav_spears))
-                    except ZeroDivisionError:
-                        mean_sav_spear = None
-                else:
-                    mean_sav_spear = None
-                if len(msav_spears) > 0:
-                    try:
-                        mean_msav_spear = abs(sum(f_mean_msav_spears)/len(f_mean_msav_spears))
-                    except ZeroDivisionError:
-                        mean_msav_spear = None
-                else:
-                    mean_msav_spear = None
+        if len(sav_spears) > 0:
+            try:
+                mean_sav_spear = abs(sum(f_mean_sav_spears)/len(f_mean_sav_spears))
+            except ZeroDivisionError:
+                mean_sav_spear = None
+        else:
+            mean_sav_spear = None
+        if len(msav_spears) > 0:
+            try:
+                mean_msav_spear = abs(sum(f_mean_msav_spears)/len(f_mean_msav_spears))
+            except ZeroDivisionError:
+                mean_msav_spear = None
+        else:
+            mean_msav_spear = None
 
-                try:
-                    total_rho = abs(sum(f_mean_spears)/len(f_mean_spears))
-                except ZeroDivisionError:
-                    total_rho = None
+        try:
+            total_rho = abs(sum(f_mean_spears)/len(f_mean_spears))
+        except ZeroDivisionError:
+            total_rho = None
 
-                outlines.append(f'{sequence_id_threshold}\t{model_id}\tTotal\t{total_number_of_proteins}\t{mean_sav_spear}\t{mean_msav_spear}\t{total_rho}\n')
-                outlines.append(f'===========\t===========\t===========\t===========\t===========\t===========\t===========\n')
-                #print(f'Avg Spearmans {model_id} total: {abs(sum(f_mean_spears)/len(f_mean_spears))}, Only SAVS: {mean_sav_spear}, Only MSAVS: {mean_msav_spear}, Number of Proteins: {total_number_of_proteins}')
-            outlines.append(f'===========\t===========\t===========\t===========\t===========\t===========\t===========\n')
-            outlines.append(f'===========\t===========\t===========\t===========\t===========\t===========\t===========\n')
+        outlines.append(f'\t{model_id}\tTotal\t{total_number_of_proteins}\t{mean_sav_spear}\t{mean_msav_spear}\t{total_rho}\n')
+        outlines.append(f'===========\t===========\t===========\t===========\t===========\t===========\t===========\n')
+        #print(f'Avg Spearmans {model_id} total: {abs(sum(f_mean_spears)/len(f_mean_spears))}, Only SAVS: {mean_sav_spear}, Only MSAVS: {mean_msav_spear}, Number of Proteins: {total_number_of_proteins}')
+    outlines.append(f'===========\t===========\t===========\t===========\t===========\t===========\t===========\n')
+    outlines.append(f'===========\t===========\t===========\t===========\t===========\t===========\t===========\n')
 
-            print(f'======== {sequence_id_threshold} ==============')
+    t1 = 100 + len(proteingym_subs_benchmark_dict) -2
+    t2= 200 + len(proteingym_subs_benchmark_dict) -2
 
-            t1 = 100 + len(proteingym_subs_benchmark_dict) -2
-            t2= 200 + len(proteingym_subs_benchmark_dict) -2
+    for cand in candidate_dict:
+        score = candidate_dict[cand]
+        if (score > t1 and score < 150) or (score > t2):
+            print(f'{cand} {score} {correct_model_dict[cand]}')
 
-            if not old_pg and not sequence_id_threshold == 1.0:
-                for cand in candidate_dict:
-                    score = candidate_dict[cand]
-                    if (score > t1 and score < 150) or (score > t2):
-                        print(f'{cand} {score} {correct_model_dict[cand]}')
-
-        f = open(outfile, 'w')
-        f.write(''.join(outlines))
-        f.close()
+    f = open(outfile, 'w')
+    f.write(''.join(outlines))
+    f.close()
 
 if __name__ == '__main__':
     main()

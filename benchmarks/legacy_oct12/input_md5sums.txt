@@ -1,0 +1,2 @@
+0dc75e16b5dfb8b3ac02cc2c661df1b9  datasets/Goldstandard/goldstandard_strict_v5_2_df.fasta
+c41bbd4fa8694f1ae2d720b4cdd9c57d  datasets/proteingym_substitutions_for_structguy/proteingym_substitutions.fasta

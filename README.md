@@ -1,5 +1,111 @@
 # StructGuy Evaluation Repository
 
+## Legacy release `legacy-oct12-v1`
+
+The joined release `legacy-oct12-v1` reproduces the StructGuy model with the code state of 12 October 2026, trained on
+the goldstandard `goldstandard_strict_v5_2_df`, and its benchmarks: ProteinGym zero-shot, ProteinGym supervised (refit on
+the random, modulo and contiguous splits) and ProteinGym clinical substitutions. The same tag marks the matching commits in
+the three repositories:
+
+| Repository | Tag | Content |
+|---|---|---|
+| [StructMAn](https://github.com/kalininalab/StructMAn) | `legacy-oct12-v1` | StructMAn 3.0.0 (also tagged `3.0.0`) |
+| [structguy](https://github.com/kalininalab/structguy) | `legacy-oct12-v1` | StructGuy 1.0.2 (branch `legacy_oct12`) |
+| [StructGuy_evaluation](https://github.com/kalininalab/StructGuy_evaluation) | `legacy-oct12-v1` | This branch (`legacy-oct12`) |
+
+### Results
+
+| Benchmark | StructGuy legacy-oct12-v1 |
+|---|---|
+| ProteinGym zero-shot, mean Spearman over 217 assays | 0.5018 (median 0.5056) |
+| ProteinGym supervised refit, mean Spearman over 217 assays | 0.5166 (random 0.5760, modulo 0.5049, contiguous 0.4690) |
+| Zero-shot baseline on the same folds | 0.4957 |
+| ProteinGym clinical substitutions, mean protein-wise ROC AUC (2,525 proteins) | 0.8796 (pooled 0.8808) |
+
+Per-assay values: `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217/legacy217_vs_current_per_dms.tsv`
+(zero-shot, next to the newer StructGuy models and the ProteinGym zero-shot models) and
+`benchmarks/supervised/refit_cv_splits/goldstandard_strict_v5_2_df_legacy_ot/supervised_refit_benchmark_summary_20261123_022135.tsv`
+(supervised). The figures are in `plot_scripts/legacy_oct12/`, the predictions in `benchmarks/legacy_oct12/`
+(protein ID, SAV, predicted effect value, tree STD).
+
+### Setup
+1. Install StructMAn at the tag: `git clone https://github.com/kalininalab/StructMAn.git`, `git checkout legacy-oct12-v1`,
+   then run `./install.sh` as described in its README.
+2. Install StructGuy at the tag: `git clone https://github.com/kalininalab/structguy.git`, `git checkout legacy-oct12-v1`,
+   then follow its README. Its README lists the library versions of the runs. The trained model
+   `StructGuy_trained_on_goldstandard_strict_v5_2_df_legacy_ot.dump` is attached to the GitHub release of that tag; put it
+   into `datasets/Goldstandard/Output/goldstandard_strict_v5_2_df_legacy/` to skip the training.
+3. Check out this repository at the tag and unpack the dataset files:
+   ```
+   git checkout legacy-oct12-v1
+   gunzip -k datasets/Goldstandard/goldstandard_strict_v5_2_df.fasta.gz
+   gunzip -k datasets/proteingym_substitutions_for_structguy/proteingym_substitutions.fasta.gz
+   ```
+   Their md5 sums are in `benchmarks/legacy_oct12/input_md5sums.txt`.
+4. Download the ProteinGym data the evaluations read, as described in the sections *Predict ProteinGym substitutions* and
+   *Predict ProteinGym Clinical Substitutions* below (`prepare_proteingym_for_structguy.py` and
+   `prepare_clinvar_for_structguy.py` fill `datasets/ProteinGym/` and
+   `datasets/ProteinGym_ClinVar/clinical_ProteinGym_substitutions/`). The ProteinGym zero-shot scores go to
+   `benchmarks/zeroshot/` (one `<DMS_id>.csv` per assay) and the supervised ProteinGym scores to
+   `benchmarks/supervised/merged_scores_substitutions_DMS.csv`. The supervised benchmark script downloads the ProteinGym
+   cross-validation folds itself.
+5. All project configurations and run scripts use the conda environment names and the absolute paths of the cluster the release was computed on
+   (`/wibicomfs/STBS/alex/StructGuy_evaluation`, conda environments under `/home/agr18/miniconda3`, the StructGuy installs under `/home/agr18/venvs`, scratch folders
+   under `/scratch/SCRATCH_NVME`). Replace them with your own paths before running anything, e.g.
+   ```
+   grep -rl /wibicomfs/STBS/alex/StructGuy_evaluation . | xargs sed -i "s#/wibicomfs/STBS/alex/StructGuy_evaluation#$PWD#g"
+   ```
+
+### Pipeline
+The steps in order, each with its folder. The `run_*.sh` scripts in these folders are the exact calls of the release runs.
+Feature generation runs on CPUs; training, prediction and the supervised benchmark on one GPU.
+
+1. **StructMAn features** (deep mode) of the goldstandard and of ProteinGym substitutions, into
+   `datasets/Goldstandard/Output/goldstandard_strict_v5_2_df/` and
+   `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions/`, and of ProteinGym clinical
+   substitutions (`datasets/ProteinGym_ClinVar/Output/pg_clinvar_legacy/run_structman_deep.sh`, output in
+   `Output/pg_clinvar/`). The StructMAn changelog of the release names the StructMAn states that computed these tables.
+2. **Goldstandard features and training**, `datasets/Goldstandard/Output/goldstandard_strict_v5_2_df_legacy/`:
+   `run_generate_features.sh`, then `run_build_model.sh` (hyperparameters `configs_and_parameters/hp_for_ptt_xgb.conf`;
+   the keys `local_features_N` and `feat_impact_z` are not known to this StructGuy version and are ignored, see
+   `hyperparameters.conf` for the values the training used).
+3. **ProteinGym features**, `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy/`:
+   `run_generate_features.sh`, then `run_predict.sh`. The prediction writes the processed feature table
+   `proteingym_substitutions_legacy_structguy_features_processed.tsv` used in the next step. Its predictions cover the
+   187 StructMAn proteins and are not the release result (see step 4).
+4. **ProteinGym, one entry per assay**, `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217/`.
+   StructMAn merges input entries with identical sequences, so 54 of the 217 ProteinGym assays share 24 proteins, with the
+   mean target value of the group and the function type of one assay. `build_217_assay_table.py` and
+   `build_217_assay_multi_savs.py` split them again: every assay gets its own rows, its own measured targets and its own
+   function type. `run_predict_and_supervised.sh` then predicts the 217 assays and runs the supervised benchmark (step 6).
+   `compare_legacy217_vs_current.py` computes the per-assay Spearman correlations.
+5. **ProteinGym clinical substitutions**, `datasets/ProteinGym_ClinVar/Output/pg_clinvar_legacy/`, with two fixes of the
+   StructMAn output before the feature generation:
+   - `fix_primary_protein_ids.sh`: for 149 proteins StructMAn wrote the ID of another input with the same sequence into
+     the `Primary Protein ID` column.
+   - GEMME gives all-zero scores for MSA folders with a dot in their name (the RefSeq IDs). `gemme_rerun/prepare_gemme_rerun.py`
+     copies the MSAs into dotless folders, `gemme_rerun/run_all.sh` runs GEMME on them (docker image
+     `elodielaine/gemme:gemme`) and `gemme_rerun/build_private_msas.py` builds the `msas` folder the configuration points to.
+
+   Then `run_features_and_predict.sh`, and `evaluate_clinvar_legacy.py <predictions>` for the ROC AUCs
+   (`clinvar_auc_gemme_fixed.log`).
+6. **Supervised benchmark**, `benchmarks/supervised/refit_cv_splits/goldstandard_strict_v5_2_df_legacy_ot/`:
+   `supervised_benchmark_legacy_217.py <model.dump> all` (called by `run_predict_and_supervised.sh`) refits the model on
+   every fold of the three ProteinGym split schemes and predicts the held-out fold. It caches every fold under
+   `<DMS_id>/<scheme>/fold_<k>/` and continues from there when restarted. `supervised_benchmark_legacy.py` is the earlier
+   version on the merged table (187 proteins).
+7. **Figures**, `plot_scripts/legacy_oct12/`: `make_box_plot.py` (ProteinGym zero-shot, from `model_dms_corr_matrix.tsv`,
+   whose StructGuy column is the legacy column of `legacy217_vs_current_per_dms.tsv`), `supervised_benchmark_plots.py`
+   (supervised) and `make_clinvar_benchmark_lot.py` (clinical substitutions).
+
+### Known limitations
+- Never run two StructGuy jobs on the same machine at the same time: StructMAn's Ray setup calls `ray stop`, which ends
+  the Ray jobs of the other run.
+- The exact StructMAn calls of the goldstandard and ProteinGym feature tables (step 1) were not recorded; they ran in deep
+  mode like `run_structman_deep.sh`.
+- The ClinVar AUCs of the newer StructGuy models in `clinvar_auc_gemme_fixed.log` (`goldstandard_strict_ptt`,
+  `goldstandard_strict_v5_df_ot`) were predicted with the all-zero GEMME scores and are understated.
+
 ## Setup:
 
 ### Step 1: Install StructMAn

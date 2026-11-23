@@ -1,0 +1,14 @@
+Model	N DMS	Mean rho	Median rho	Mean of function-type means	Wins vs legacy
+StructGuy legacy (Oct 12 code, hp_for_ptt_xgb)	187	0.5084	0.5086	0.4711	-
+StructGuy current (hp_nov_04_2026)	187	0.5439	0.5635	0.5147	145
+StructGuy current (hp_for_ptt_xgb)	187	0.5542	0.5712	0.5220	162
+TranceptEVE-L	187	0.4767	0.4814	0.4520	85
+GEMME	187	0.4806	0.4953	0.4569	83
+VespaG	187	0.4840	0.4931	0.4629	81
+ESM1b	187	0.4279	0.4564	0.4118	64
+VenusREM	187	0.5391	0.5524	0.5234	110
+ESCOTT	187	0.5048	0.5174	0.4792	93
+PoET	187	0.4941	0.5012	0.4733	88
+SaProt	187	0.4758	0.5176	0.4636	90
+EVE	187	0.4577	0.4702	0.4246	64
+ProSST	187	0.5170	0.5440	0.5124	88
