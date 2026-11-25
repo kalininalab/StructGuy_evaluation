@@ -1,0 +1,15 @@
+crossValidation = DataSAIL
+prot_based_separation = True
+split_rate = 0.2
+feature_selection = confusion
+produce_scatterplot = True
+hyperOptimization = threeDim
+cv_hpo = True
+optimize_mean = True
+filterStructuralFeatures = False
+tmp_folder = /tmp
+class_labels = Pathogenic,Benign
+dataset_name = pg_clinvar_legacy
+outfolder = @WORK@/pg_clinvar_legacy
+Path_to_sequences_file = @WORK@/pg_clinvar_legacy/pg_clinvar_protein_sequences_fixed_ids.fasta
+path_to_processed_features_file = @WORK@/pg_clinvar_legacy/pg_clinvar_legacy_structguy_features_processed.tsv

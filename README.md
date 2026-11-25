@@ -28,13 +28,40 @@ Per-assay values: `datasets/proteingym_substitutions_for_structguy/Output/protei
 (supervised). The figures are in `plot_scripts/legacy_oct12/`, the predictions in `benchmarks/legacy_oct12/`
 (protein ID, SAV, predicted effect value, tree STD).
 
+### Hardware
+Feature generation runs on CPUs. `structguy build_model`, `structguy predict` and the supervised benchmark need an
+NVIDIA GPU with CUDA 12 drivers: StructGuy loads cupy and RMM at start and trains and predicts with XGBoost on the GPU
+(`--gpu 1`). The release runs used one Tesla V100 with 16 GB; the training needs about 11 GB of GPU memory.
+
+### Data on Zenodo
+The trained model, its hyperparameters and the processed feature tables of all three datasets are on Zenodo:
+[10.5281/zenodo.24501886](https://doi.org/10.5281/zenodo.24501886). With them the training and all predictions and benchmarks can be rerun
+without StructMAn and without the feature generation.
+
+| File | Content |
+|---|---|
+| `StructGuy_trained_on_goldstandard_strict_v5_2_df_legacy_ot.dump` | The trained model |
+| `hp_legacy_oct12.conf` | Hyperparameters of the training (also `configs_and_parameters/hp_legacy_oct12.conf`) |
+| `goldstandard_strict_v5_2_df_legacy_structguy_features_processed.dump` | Training set, the exact input of the training run |
+| `goldstandard_strict_v5_2_df_legacy_structguy_features_processed.tsv.gz` | Training set as a table |
+| `goldstandard_strict_v5_2_df_deep.protein_sequences.fasta` | Sequences of the training set |
+| `proteingym_substitutions_legacy_217_structguy_features_processed.tsv.gz` | ProteinGym substitutions, 217 assays |
+| `proteingym_substitutions_legacy_217.multi_savs.tsv.gz`, `proteingym_substitutions_legacy_217.protein_sequences.fasta` | Multi-substitution variants and sequences of the 217 assays |
+| `pg_clinvar_legacy_structguy_features_processed.tsv.gz` | ProteinGym clinical substitutions |
+| `pg_clinvar_protein_sequences_fixed_ids.fasta` | Sequences of the clinical substitutions |
+| `md5sums.txt` | md5 sums of the unpacked files |
+| `structguy_legacy-oct12-v1_image.tar.zst` | Container image with StructMAn 3.0.0 and StructGuy 1.0.2 installed (see setup step 2) |
+
 ### Setup
 1. Install StructMAn at the tag: `git clone https://github.com/kalininalab/StructMAn.git`, `git checkout legacy-oct12-v1`,
    then run `./install.sh` as described in its README.
-2. Install StructGuy at the tag: `git clone https://github.com/kalininalab/structguy.git`, `git checkout legacy-oct12-v1`,
-   then follow its README. Its README lists the library versions of the runs. The trained model
-   `StructGuy_trained_on_goldstandard_strict_v5_2_df_legacy_ot.dump` is attached to the GitHub release of that tag; put it
-   into `datasets/Goldstandard/Output/goldstandard_strict_v5_2_df_legacy/` to skip the training.
+2. Install StructGuy at the tag into the same environment: `git clone https://github.com/kalininalab/structguy.git`,
+   `git checkout legacy-oct12-v1`, then `./install.sh -e structman -s <storage folder>` as described in its README.
+   Its README lists the library versions of the runs. To only rerun from the Zenodo files, add `-D`: this skips the
+   download of UniRef50 and UniRef90 (about 1 TB with the search tables), which only the feature generation needs.
+   Instead of steps 1 and 2, the container image of the Zenodo record can be used (StructGuy README, section
+   *Container image*); it has no UniRef. Mount the repository and the work folder at the same paths inside, e.g.
+   `docker run --rm --gpus all -u $(id -u):$(id -g) -v $PWD:$PWD -v $W:$W -w $PWD localhost/structguy:legacy-oct12-v1 structguy predict ...`.
 3. Check out this repository at the tag and unpack the dataset files:
    ```
    git checkout legacy-oct12-v1
@@ -49,16 +76,74 @@ Per-assay values: `datasets/proteingym_substitutions_for_structguy/Output/protei
    `benchmarks/zeroshot/` (one `<DMS_id>.csv` per assay) and the supervised ProteinGym scores to
    `benchmarks/supervised/merged_scores_substitutions_DMS.csv`. The supervised benchmark script downloads the ProteinGym
    cross-validation folds itself.
-5. All project configurations and run scripts use the conda environment names and the absolute paths of the cluster the release was computed on
-   (`/wibicomfs/STBS/alex/StructGuy_evaluation`, conda environments under `/home/agr18/miniconda3`, the StructGuy installs under `/home/agr18/venvs`, scratch folders
-   under `/scratch/SCRATCH_NVME`). Replace them with your own paths before running anything, e.g.
+5. The project configurations and run scripts of the release runs (section *Pipeline*) use the conda environment names
+   and the absolute paths of the cluster the release was computed on (`/wibicomfs/STBS/alex/StructGuy_evaluation`,
+   conda environments under `/home/agr18/miniconda3`, the StructGuy installs under `/home/agr18/venvs`, scratch folders
+   under `/scratch/SCRATCH_NVME`). Replace them with your own paths before running them, e.g.
    ```
    grep -rl /wibicomfs/STBS/alex/StructGuy_evaluation . | xargs sed -i "s#/wibicomfs/STBS/alex/StructGuy_evaluation#$PWD#g"
    ```
+   The steps of the next section need only the replacement for the supervised benchmark.
+
+### Rerun the training and the predictions from the Zenodo files
+Download all files of the Zenodo record into one folder, then, in this repository and in the StructGuy environment:
+```
+bash benchmarks/legacy_oct12/reenact/setup_reenact.sh <Zenodo folder> <work folder>
+W=<work folder>
+M=$W/StructGuy_trained_on_goldstandard_strict_v5_2_df_legacy_ot.dump
+```
+`setup_reenact.sh` unpacks the files into one subfolder per dataset, checks their md5 sums and writes a StructGuy
+project configuration into every subfolder (templates in `benchmarks/legacy_oct12/reenact/`). Then:
+
+1. ProteinGym zero-shot (217 assays) and clinical substitutions, both on the GPU:
+   ```
+   structguy predict -i $W/proteingym_substitutions_legacy_217/proteingym_substitutions_legacy_217.structguy_project.conf -m $M -n 64 --gpu 1
+   structguy predict -i $W/pg_clinvar_legacy/pg_clinvar_legacy.structguy_project.conf -m $M -n 64 --gpu 1
+   ```
+   * `-i` Project configuration of the dataset.
+   * `-m` The trained model.
+   * `-n` Number of CPU threads.
+   * `--gpu 1` Predict on one GPU.
+
+   Each writes `predictions_by_goldstandard_strict_v5_2_df_legacy_ot.tsv` into its subfolder. Compare them with the
+   released results (Spearman per assay, protein-wise ROC AUC):
+   ```
+   python benchmarks/legacy_oct12/reenact/evaluate_reenact.py \
+       --proteingym $W/proteingym_substitutions_legacy_217/predictions_by_goldstandard_strict_v5_2_df_legacy_ot.tsv \
+       --clinvar $W/pg_clinvar_legacy/predictions_by_goldstandard_strict_v5_2_df_legacy_ot.tsv
+   ```
+   We ran these steps on the Zenodo files on one V100. The ProteinGym prediction took 2 hours and the ClinVar
+   prediction 4.5 hours, most of it spent reading the tables. The predicted values were identical to the released ones
+   (2,465,046 and 1,798,909 rows, largest difference 0). The evaluation gives the released results: mean Spearman 0.5018 and median
+   0.5056 over 217 assays, and a mean protein-wise ROC AUC of 0.8796 (pooled 0.8808). The column `Tree STD` (the
+   standard deviation over the trees) differs slightly between runs on the GPU, by up to 0.011.
+2. Supervised benchmark (GPU): `setup_reenact.sh` links the ProteinGym table into
+   `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217/`, where the benchmark
+   reads it. After the path replacement of setup step 5:
+   ```
+   cd benchmarks/supervised/refit_cv_splits/goldstandard_strict_v5_2_df_legacy_ot
+   python supervised_benchmark_legacy_217.py $M all
+   ```
+   It refits the model on the training folds of all 217 assays and three split schemes (one refit per fold) and
+   predicts the held-out folds; a full run took 33 hours on one V100. `python supervised_benchmark_legacy_217.py $M 5`
+   runs the first 5 assays only. The refits read the hyperparameters from
+   `configs_and_parameters/structguy_hyperparameters_for_goldstandard.conf`, as in the release run.
+3. Training (GPU):
+   ```
+   structguy build_model -i $W/goldstandard_strict_v5_2_df_legacy/goldstandard_strict_v5_2_df_legacy.structguy_project.conf --nocv --nohpo --gpu 1 --extmem --vram 0.7 --slice_by_slice --hp $W/hp_legacy_oct12.conf -n 64
+   ```
+   The flags are explained in the StructGuy README. The model is written to `$W/goldstandard_strict_v5_2_df_legacy/`;
+   the release training took 13 minutes on a V100.
+   The training on the GPU is not deterministic: a rerun gives a similar model, not the released one. In our rerun from
+   the Zenodo files (26 minutes, the same hyperparameters), the feature filter after the first round kept 14 different
+   features out of 281, and the retrained model reached a mean Spearman of 0.4840 (median 0.4956) on the 217 assays,
+   against 0.5018 (0.5056) of the released model, with differences of up to 0.23 for single assays. To reproduce the
+   published numbers, predict with the released model (step 1).
 
 ### Pipeline
-The steps in order, each with its folder. The `run_*.sh` scripts in these folders are the exact calls of the release runs.
-Feature generation runs on CPUs; training, prediction and the supervised benchmark on one GPU.
+The steps of the release runs in order, each with its folder, from the StructMAn runs on. The `run_*.sh` scripts in
+these folders are the exact calls. Feature generation runs on CPUs; training, prediction and the supervised benchmark on
+one GPU. To start from the processed feature tables instead, see the previous section.
 
 1. **StructMAn features** (deep mode) of the goldstandard and of ProteinGym substitutions, into
    `datasets/Goldstandard/Output/goldstandard_strict_v5_2_df/` and
@@ -67,8 +152,9 @@ Feature generation runs on CPUs; training, prediction and the supervised benchma
    `Output/pg_clinvar/`). The StructMAn changelog of the release names the StructMAn states that computed these tables.
 2. **Goldstandard features and training**, `datasets/Goldstandard/Output/goldstandard_strict_v5_2_df_legacy/`:
    `run_generate_features.sh`, then `run_build_model.sh` (hyperparameters `configs_and_parameters/hp_for_ptt_xgb.conf`;
-   the keys `local_features_N` and `feat_impact_z` are not known to this StructGuy version and are ignored, see
-   `hyperparameters.conf` for the values the training used).
+   the keys `local_features_N` and `feat_impact_z` are not known to this StructGuy version and are ignored.
+   `configs_and_parameters/hp_legacy_oct12.conf` is the same file without them, as the training wrote it to
+   `hyperparameters.conf`).
 3. **ProteinGym features**, `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy/`:
    `run_generate_features.sh`, then `run_predict.sh`. The prediction writes the processed feature table
    `proteingym_substitutions_legacy_structguy_features_processed.tsv` used in the next step. Its predictions cover the
@@ -186,23 +272,29 @@ With and without hyperparameter optimization
 
 ### Train StructGuy
 >[!TIP]
->Easiest way to use StructGuy is by downloading the model we trained in (add_link_to_publication_later) from [Hugging Face](https://huggingface.co/AGress/StructGuy/blob/main/StructGuy_trained_on_goldstandard.dump)
+>Easiest way to use StructGuy is to download the trained model of release `legacy-oct12-v1`,
+>`StructGuy_trained_on_goldstandard_strict_v5_2_df_legacy_ot.dump`, from [Zenodo](https://doi.org/10.5281/zenodo.24501886).
+
+>[!NOTE]
+>`structguy build_model` and `structguy predict` need an NVIDIA GPU (`--gpu 1`), see *Hardware* in the section
+>*Legacy release*.
 
 #### Without Hyperparameter Optimization
 
 ```
-structguy build_model -i [path to name_of_dataset.structguy_project.conf] --nocv --nohpo --hp [path to a hyperparameter list] -n [number of threads]
+structguy build_model -i [path to name_of_dataset.structguy_project.conf] --nocv --nohpo --hp [path to a hyperparameter list] -n [number of threads] --gpu 1
 ```
 * `-i` Path to the structuguy_project.conf file that got produced by StructMAn.
 * `--nocv` Skips any cross-validation setups and directly trains on the full dataset.
 * `--nohpo` Skips the hyperparameter optimization.
-* `--hp` Path to a file with a list of hyperparameters. Optional, if not given, default parameters are taken. An example can be found here: `StructGuy_evaluation/configs_and_parameters/structguy_hyperparameters_for_goldstandard.conf`
+* `--hp` Path to a file with a list of hyperparameters. Optional, if not given, default parameters are taken. The hyperparameters of the release model are in `StructGuy_evaluation/configs_and_parameters/hp_legacy_oct12.conf`.
 * `-n` Provides the maximal number of threads that should be used.
+* `--gpu 1` Trains on one GPU.
 
 >[!TIP]
 >For training a model on the toy example with the original set of hyperparameters, go to `StructGuy_evaluation/datasets/Toy_example/` and call:
 >```
->structguy build_model -i Output/toy_example/toy_example.structguy_project.conf --nocv --nohpo --hp ../../configs_and_parameters/structguy_hyperparameters_for_goldstandard.conf
+>structguy build_model -i Output/toy_example/toy_example.structguy_project.conf --nocv --nohpo --hp ../../configs_and_parameters/hp_legacy_oct12.conf --gpu 1
 >```
 
 #### With Hyperparameter Optimization
@@ -211,28 +303,30 @@ structguy build_model -i [path to name_of_dataset.structguy_project.conf] --nocv
 >This will consume great amounts of computing resources and time.
 
 ```
-structguy build_model -i [path to name_of_dataset.structguy_project.conf] --hp [path to a hyperparameter list] -n [number of threads]
+structguy build_model -i [path to name_of_dataset.structguy_project.conf] --hp [path to a hyperparameter list] -n [number of threads] --gpu 1
 ```
 
 * `-i` Path to the structuguy_project.conf file that got produced by StructMAn.
-* `--hp` Path to a file with a list of hyperparameters that are used as a start for the hyperparameter optimization. Optional, if not given, default parameters are taken. An example can be found here: `StructGuy_evaluation/configs_and_parameters/structguy_hyperparameters_for_goldstandard.conf`
+* `--hp` Path to a file with a list of hyperparameters that are used as a start for the hyperparameter optimization. Optional, if not given, default parameters are taken. An example can be found here: `StructGuy_evaluation/configs_and_parameters/hp_legacy_oct12.conf`
 * `-n` Provides the maximal number of threads that should be used.
+* `--gpu 1` Trains on one GPU.
 
 >[!TIP]
 >For optimizing the hyperparameters and training a model on the toy example, go to `StructGuy_evaluation/datasets/Toy_example/` and call:
 >```
->structguy build_model -i Output/toy_example/toy_example.structguy_project.conf
+>structguy build_model -i Output/toy_example/toy_example.structguy_project.conf --gpu 1
 >```
 
 ## Predict a dataset:
 
 ```
-structguy predict -i [path to name_of_dataset.structguy_project.conf] -m [path to model.dump file] -n [number of threads]
+structguy predict -i [path to name_of_dataset.structguy_project.conf] -m [path to model.dump file] -n [number of threads] --gpu 1
 ```
 
 * `-i` Path to the structuguy_project.conf file that got produced by StructMAn.
-* `-m` Path to an already trained model, either generated by `structguy build_model` or downloaded from [Hugging Face](https://huggingface.co/AGress/StructGuy/blob/main/StructGuy_trained_on_goldstandard.dump).
+* `-m` Path to an already trained model, either generated by `structguy build_model` or downloaded from [Zenodo](https://doi.org/10.5281/zenodo.24501886) (`StructGuy_trained_on_goldstandard_strict_v5_2_df_legacy_ot.dump`).
 * `-n` Provides the maximal number of threads that should be used.
+* `--gpu 1` Predicts on one GPU.
 
 ### Predict ProteinGym substitutions
 
@@ -273,7 +367,7 @@ Now the dataset is fully featurized is ready for the prediction process of Struc
 Call the StructGuy prediction pipeline:
 
 ```
-structguy predict -i Output/proteingym_substitutions/proteingym_substitutions.structguy_project.conf -m [path to model.dump file]
+structguy predict -i Output/proteingym_substitutions/proteingym_substitutions.structguy_project.conf -m [path to model.dump file] --gpu 1
 ```
 
 ### Predict ProteinGym Clinical Substitutions
@@ -315,7 +409,7 @@ Now the dataset is fully featurized is ready for the prediction process of Struc
 Call the StructGuy prediction pipeline:
 
 ```
-structguy predict -i Output/pg_clinvar/pg_clinvar.structguy_project.conf -m [path to model.dump file]
+structguy predict -i Output/pg_clinvar/pg_clinvar.structguy_project.conf -m [path to model.dump file] --gpu 1
 ```
 
 ## Evaluations

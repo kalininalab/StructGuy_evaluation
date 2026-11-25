@@ -1,0 +1,15 @@
+crossValidation = DataSAIL
+prot_based_separation = True
+split_rate = 0.2
+feature_selection = confusion
+produce_scatterplot = True
+hyperOptimization = threeDim
+cv_hpo = True
+optimize_mean = True
+filterStructuralFeatures = False
+tmp_folder = /tmp
+target_values = #scaled_effect
+dataset_name = goldstandard_strict_v5_2_df_legacy
+outfolder = @WORK@/goldstandard_strict_v5_2_df_legacy
+path_to_processed_features_file = @WORK@/goldstandard_strict_v5_2_df_legacy/goldstandard_strict_v5_2_df_legacy_structguy_features_processed.dump
+Path_to_sequences_file = @WORK@/goldstandard_strict_v5_2_df_legacy/goldstandard_strict_v5_2_df_deep.protein_sequences.fasta
