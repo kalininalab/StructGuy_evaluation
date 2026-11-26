@@ -1,0 +1,28 @@
+build_model --ablation 2026-11-24 14:40:21
+EXIT CODE build_model --ablation: 0 2026-11-24 15:08:45
+build_model --no_evo 2026-11-24 15:08:45
+EXIT CODE build_model --no_evo: 0 2026-11-24 15:58:03
+build_lasso   2026-11-24 15:58:03
+END build_lasso  (PID 2135907): model 2026-11-25 11:31:15
+build_lasso --ablation 2026-11-25 11:31:15
+EXIT CODE build_lasso --ablation: 0 2026-11-25 14:25:21
+build_lasso --no_evo 2026-11-25 14:25:21
+EXIT CODE build_lasso --no_evo: 0 2026-11-26 01:00:33
+predict StructGuy_trained_on_goldstandard_strict_v5_2_df_legacy_ot_ablated 2026-11-26 01:00:33
+EXIT CODE predict StructGuy_trained_on_goldstandard_strict_v5_2_df_legacy_ot_ablated: 0 2026-11-26 02:28:21
+predict StructGuy_trained_on_goldstandard_strict_v5_2_df_legacy_ot_no_evo 2026-11-26 02:28:22
+EXIT CODE predict StructGuy_trained_on_goldstandard_strict_v5_2_df_legacy_ot_no_evo: 0 2026-11-26 03:47:20
+waiting for pluto 2026-11-26 03:47:20
+predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_ablated 2026-11-26 03:47:20
+EXIT CODE predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_ablated: 0 2026-11-26 04:23:38
+predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_ablated_random_split 2026-11-26 04:23:38
+EXIT CODE predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_ablated_random_split: 0 2026-11-26 05:02:51
+predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy 2026-11-26 05:02:51
+EXIT CODE predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy: 0 2026-11-26 05:40:44
+predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_no_evo 2026-11-26 05:40:44
+EXIT CODE predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_no_evo: 0 2026-11-26 06:16:17
+predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_no_evo_random_split 2026-11-26 06:16:17
+EXIT CODE predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_no_evo_random_split: 0 2026-11-26 06:53:05
+predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_random_split 2026-11-26 06:53:05
+EXIT CODE predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_random_split: 0 2026-11-26 07:29:53
+ALL DONE 2026-11-26 07:29:53

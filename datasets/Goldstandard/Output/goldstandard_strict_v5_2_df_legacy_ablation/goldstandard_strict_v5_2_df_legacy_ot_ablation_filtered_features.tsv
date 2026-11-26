@@ -1,0 +1,35 @@
+Feature	Importance
+AA change	48.11075973510742
+Aliphatic change	22.66038703918457
+Aromatic change	10.004124641418457
+Blosum62	33.977230072021484
+Charged change	20.520721435546875
+Chemical distance	30.832080841064453
+Hydrophobic change	10.492701530456543
+KD mean	21.586816787719727
+MSA allel freq MSA gpw_close	22.78744888305664
+MSA allel freq MSA gpw_distant	49.64809036254883
+Mutant AA	25.256479263305664
+Mutant AA rate gapless MSA gpw_close	29.504470825195312
+Mutant AA rate gapless MSA gpw_distant	112.28197479248047
+Negative charge change	13.90956974029541
+PSIC mutant AA MSA gpw_close	28.551349639892578
+PSIC mutant AA MSA gpw_distant	65.02161407470703
+Polar change	13.178995132446289
+Positional median dPSIC MSA gpw_close	24.612699508666992
+Positional median dPSIC MSA gpw_distant	70.55448150634766
+Positive charged change	14.424976348876953
+Protein Size	71.17761993408203
+Relative Sequence Position	16.226850509643555
+Sequence Position Number	43.97119903564453
+Tiny change	10.14278507232666
+Total change	19.3916015625
+Volume mean	14.447487831115723
+Wildtype AA	17.519086837768555
+Wildtype AA rate MSA gpw_distant	53.204071044921875
+Window median dPSIC MSA gpw_distant	22.485515594482422
+dPSIC MSA gpw_close	34.34465408325195
+dPSIC MSA gpw_distant	100.41063690185547
+gemme_evolCombi MSA gpw_close	49.28913497924805
+gemme_evolCombi MSA gpw_distant	89.94037628173828
+gemme_evolEpi MSA gpw_close	25.34458351135254

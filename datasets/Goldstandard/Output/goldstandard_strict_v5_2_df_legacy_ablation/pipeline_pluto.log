@@ -1,0 +1,10 @@
+build_lasso  --random_split (pluto) 2026-11-25 09:51:07
+EXIT CODE build_lasso  --random_split: 0 2026-11-25 17:44:50
+build_lasso --ablation --random_split (pluto) 2026-11-25 17:44:50
+EXIT CODE build_lasso --ablation --random_split: 0 2026-11-25 18:54:27
+build_lasso --no_evo --random_split (pluto) 2026-11-25 18:54:27
+EXIT CODE build_lasso --no_evo --random_split: 0 2026-11-25 23:18:38
+-rw-r--r--. 1 agr18 domänen-benutzer   72478 Nov 25 23:18 /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/Goldstandard/Output/goldstandard_strict_v5_2_df_legacy_ablation/StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_ablated_random_split.dump
+-rw-r--r--. 1 agr18 domänen-benutzer 1073506 Nov 25 23:18 /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/Goldstandard/Output/goldstandard_strict_v5_2_df_legacy_ablation/StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_no_evo_random_split.dump
+-rw-r--r--. 1 agr18 domänen-benutzer 1077689 Nov 25 23:18 /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/Goldstandard/Output/goldstandard_strict_v5_2_df_legacy_ablation/StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_random_split.dump
+PLUTO DONE 2026-11-25 23:18:38

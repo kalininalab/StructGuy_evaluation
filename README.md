@@ -28,6 +28,43 @@ Per-assay values: `datasets/proteingym_substitutions_for_structguy/Output/protei
 (supervised). The figures are in `plot_scripts/legacy_oct12/`, the predictions in `benchmarks/legacy_oct12/`
 (protein ID, SAV, predicted effect value, tree STD).
 
+#### Ablation study and LASSO baseline
+Mean Spearman over the 217 ProteinGym assays (zero-shot). The models are trained on `goldstandard_strict_v5_2_df` with the
+same calls as the release model: XGBoost with `--ablation` (no structural features) or `--no_evo` (no evolutionary
+features), and LASSO (`structguy build_lasso`) with all features, `--ablation` or `--no_evo`, each with the DataSAIL
+split of the release and with `--random_split`.
+
+| Model | Split | All features | No structural | No evolutionary |
+|---|---|---|---|---|
+| XGBoost | DataSAIL | 0.5018 (release model) | 0.5069 | 0.3618 |
+| LASSO | DataSAIL | 0.4930 | 0.4590 | 0.4232 |
+| LASSO | Random | 0.4747 | 0.4871 | 0.4130 |
+
+Assay by assay, neither the XGBoost model without structural features nor the LASSO model with all features differs
+significantly from the release model (Wilcoxon p = 0.33 and 0.29). The release model is better than XGBoost without
+evolutionary features on 206 of the 217 assays (p = 3e-35). Per assay: `ablation_per_dms.tsv` in
+`datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/`.
+
+#### Leakage of the earlier goldstandard
+`goldstandard_strict_v5_df`, the goldstandard of the earlier StructGuy models, contained entries similar to ProteinGym
+assays. `goldstandard_strict_v5_2_df` drops every entry whose best ProteinGym hit has at least 35 % sequence identity
+(`datasets/Goldstandard/goldstandard_strict_v5_2_df_removed.tsv`, 222 entries). Mean Spearman of the XGBoost model
+trained on `goldstandard_strict_v5_df` (October 2026) against the release model; an assay counts as leaked if its best
+hit in `goldstandard_strict_v5_df` has at least 35 % identity
+(`datasets/Goldstandard/goldstandard_strict_v5_df_vs_proteingym_substitutions_proteingym_substitutions_best_hits.tsv`):
+
+| Assays | N | v5_df model | Release model | Mean difference | Release model better |
+|---|---|---|---|---|---|
+| Leaked (identity >= 0.35) | 59 | 0.6302 | 0.5746 | -0.0556 | 2/59 |
+| Not leaked | 158 | 0.5043 | 0.4746 | -0.0297 | 35/158 |
+| All | 217 | 0.5386 | 0.5018 | -0.0368 | 37/217 |
+
+The two models differ in more than the removed entries: `goldstandard_strict_v5_2_df` is a newer goldstandard version
+(112 entries of `goldstandard_strict_v5_df` are gone, 76 are new, 860,574 instead of 557,159 variants), and the feature
+tables and the code differ. The not-leaked assays are the control for these differences. The leaked assays lose 0.026
+more than the not-leaked ones (Mann-Whitney p = 0.0002). Per assay: `leakage_v5_vs_legacy_per_dms.tsv` in
+`datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217/`.
+
 ### Hardware
 Feature generation runs on CPUs. `structguy build_model`, `structguy predict` and the supervised benchmark need an
 NVIDIA GPU with CUDA 12 drivers: StructGuy loads cupy and RMM at start and trains and predicts with XGBoost on the GPU
@@ -183,6 +220,18 @@ one GPU. To start from the processed feature tables instead, see the previous se
 7. **Figures**, `plot_scripts/legacy_oct12/`: `make_box_plot.py` (ProteinGym zero-shot, from `model_dms_corr_matrix.tsv`,
    whose StructGuy column is the legacy column of `legacy217_vs_current_per_dms.tsv`), `supervised_benchmark_plots.py`
    (supervised) and `make_clinvar_benchmark_lot.py` (clinical substitutions).
+
+8. **Ablation study and LASSO baseline**, `datasets/Goldstandard/Output/goldstandard_strict_v5_2_df_legacy_ablation/`:
+   `run_ablation_and_lasso.sh` trains the XGBoost models with `--ablation` and `--no_evo` and the six LASSO models, then
+   predicts the 217 assays with all of them. With `--overwrite`, every run parses the unprocessed feature table of the
+   release with its filter and writes its own processed tables. The release run moved the three `--random_split` LASSO
+   fits to a second machine (`run_lasso_pluto.sh`, `run_lasso_mickey_rest.sh`; `pipeline.log`, `pipeline_pluto.log`).
+   `compare_ablation.py` in `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/`
+   computes the table above. The models and their predictions are not part of this repository.
+9. **Leakage comparison**: `leakage_v5_vs_legacy.py` in `proteingym_substitutions_legacy_217/`. It needs the
+   ProteinGym predictions of the `goldstandard_strict_v5_df` model
+   (`datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions/predictions_by_goldstandard_strict_v5_df_ot.tsv`),
+   which are not part of this repository.
 
 ### Known limitations
 - Never run two StructGuy jobs on the same machine at the same time: StructMAn's Ray setup calls `ray stop`, which ends
