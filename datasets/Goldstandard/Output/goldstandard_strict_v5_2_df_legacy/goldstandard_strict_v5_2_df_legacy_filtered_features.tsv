@@ -1,282 +1,291 @@
 Feature	Importance
-AA change	30.17951774597168
-AbsoluteComplexCentrality	39.133426666259766
-Blosum62	26.53247833251953
-Chemical distance	24.743257522583008
-KD mean	24.519184112548828
-LengthNormalizedCentrality	14.700024604797363
-MSA allel freq MSA gpw_close	23.52413558959961
-MSA allel freq MSA gpw_distant	94.48167419433594
-MinMaxNormalizedComplexCentrality	13.019895553588867
-Mutant AA	22.678081512451172
-Mutant AA rate gapless MSA gpw_close	13.832334518432617
-Mutant AA rate gapless MSA gpw_distant	80.64321899414062
-Negative charge change	9.197611808776855
-PSIC mutant AA MSA gpw_close	29.168241500854492
-PSIC mutant AA MSA gpw_distant	52.352169036865234
-Positional median dPSIC MSA gpw_close	27.027603149414062
-Positional median dPSIC MSA gpw_distant	44.82539367675781
-Positive charged change	7.793188095092773
-Protein median dPSIC MSA gpw_close	40.18984603881836
-Protein median dPSIC MSA gpw_distant	16.964311599731445
-Relative Sequence Position	13.121308326721191
-Total change	22.538301467895508
-Volume mean	19.460128784179688
-WeightSum	72.86158752441406
-Wildtype AA	15.091082572937012
-Wildtype AA rate MSA gpw_distant	33.35409927368164
-Window median dPSIC MSA gpw_close	12.39464282989502
-Window median dPSIC MSA gpw_distant	19.54418182373047
-alpha	11.702404022216797
-b_factor	31.909130096435547
-chain_dist	15.6263427734375
-cis_conformation	10.798540115356445
-cis_follower	10.845749855041504
-dPSIC MSA gpw_close	25.177825927734375
-dPSIC MSA gpw_distant	97.22198486328125
-dna_dist	21.48668670654297
-gemme_evolCombi MSA gpw_distant	100.4634780883789
-gemme_evolEpi MSA gpw_close	19.272741317749023
-inter_chain_dist_weighted_kd	15.951037406921387
-inter_chain_dist_weighted_rsa	12.251646995544434
-inter_chain_hom_degree	14.85377311706543
-inter_chain_interactions_median	12.406580924987793
-inter_link	9.450752258300781
-inter_ssbond	10.44025707244873
-intra_chain_dist_weighted_kd	15.332268714904785
-intra_chain_dist_weighted_rsa	22.06515884399414
-intra_chain_hom_degree	15.124805450439453
-intra_chain_interactions_dist_weighted	14.17440128326416
-intra_chain_interactions_median	12.855271339416504
-intra_chain_median_kd	12.225327491760254
-intra_chain_ppi_degree	15.390324592590332
-intra_link	11.172785758972168
-intra_ssbond	13.53808307647705
-ion_dist	13.689621925354004
-kappa	10.81155776977539
-lig_dist	12.488188743591309
-link_length	12.3303861618042
-location	194.92259216308594
-mainchain_location	42.66817855834961
-mc Homomer degree	11.84925651550293
-mc Protein degree	16.34221649169922
-mc contact DNA area	14.750713348388672
-mc contact Homomer area	12.081478118896484
-mc contact Homomer presence	11.603741645812988
-mc contact Peptide area	10.86791706085205
-mc contact Protein area	18.26681137084961
-mc contact RNA area	16.14362335205078
-mc contact Sugar presence	11.923331260681152
-mc contact long presence	47.96418380737305
-mc contact metal area	10.691702842712402
-mc contact neighbor area	10.703200340270996
-mc contact neighbor presence	12.78242301940918
-mc contact short presence	13.846699714660645
-mc hbond DNA count	7.6574554443359375
-mc hbond Homomer count	13.138412475585938
-mc hbond Peptide count	7.588222026824951
-mc hbond Protein presence	11.690043449401855
-mc hbond ligand count	17.32369041442871
-mc hbond neighbor presence	11.989815711975098
-mc hbond short count	20.452320098876953
-mc hydrophobic Homomer presence	15.967174530029297
-mc hydrophobic long presence	9.524887084960938
-mc hydrophobic neighbor presence	19.883085250854492
-mc ion degree	8.022346496582031
-mc ionic Protein count	7.511038780212402
-mc ionic long presence	7.59208345413208
-mc ligand degree	18.62576675415039
-mc long degree	23.809959411621094
-mc neighbor degree	13.723115921020508
-mc pihydrogen Homomer count	8.03622817993164
-mc pihydrogen Protein presence	12.969901084899902
-mc pihydrogen ligand presence	11.94955062866211
-mc pihydrogen long count	10.888073921203613
-mc pihydrogen neighbor presence	9.650341987609863
-mc pihydrogen short presence	9.130715370178223
-mc polar DNA count	8.794846534729004
-mc polar Homomer count	11.487937927246094
-mc polar Homomer presence	13.077261924743652
-mc polar Peptide count	8.820154190063477
-mc polar Protein count	12.967126846313477
-mc polar Protein presence	13.814788818359375
-mc polar RNA count	10.520009994506836
-mc polar Sugar presence	8.628571510314941
-mc polar ligand presence	14.00281047821045
-mc polar long count	14.920079231262207
-mc polar long presence	24.89599609375
-mc polar neighbor count	10.724037170410156
-mc polar neighbor presence	11.988049507141113
-mc polar short presence	13.650382041931152
-mc weak_hbond DNA presence	10.325010299682617
-mc weak_hbond Homomer count	11.41016674041748
-mc weak_hbond Peptide presence	8.889166831970215
-mc weak_hbond Protein presence	11.132669448852539
-mc weak_hbond RNA count	11.199386596679688
-mc weak_hbond Sugar presence	12.634572982788086
-mc weak_hbond ligand presence	17.081586837768555
-mc weak_hbond long count	13.476655960083008
-mc weak_hbond neighbor count	10.173239707946777
-mc weak_hbond neighbor presence	10.638811111450195
-mc weak_hbond short count	14.531231880187988
-mc weak_polar DNA presence	9.299236297607422
-mc weak_polar Homomer count	10.830368995666504
-mc weak_polar Homomer presence	12.123724937438965
-mc weak_polar Peptide count	8.743278503417969
-mc weak_polar Protein count	13.906550407409668
-mc weak_polar Protein presence	16.367860794067383
-mc weak_polar RNA count	9.282276153564453
-mc weak_polar Sugar presence	9.206377029418945
-mc weak_polar ligand presence	13.149846076965332
-mc weak_polar long count	20.530736923217773
-mc weak_polar long presence	23.765714645385742
-mc weak_polar neighbor count	11.213363647460938
-mc weak_polar neighbor presence	10.469644546508789
-mc weak_polar short count	13.592483520507812
-mc weak_polar short presence	11.50865364074707
-mc_rsa_change_score	58.916194915771484
-metal_dist	11.400118827819824
-modres	11.786054611206055
-phi	16.529176712036133
-rna_dist	19.912288665771484
-sc Homomer degree	13.148564338684082
-sc Protein degree	36.06422805786133
-sc contact DNA presence	17.99645233154297
-sc contact Homomer area	13.264507293701172
-sc contact Homomer presence	12.45999526977539
-sc contact Peptide area	13.730310440063477
-sc contact Protein area	34.94050598144531
-sc contact Protein presence	18.89104652404785
-sc contact RNA area	19.79806137084961
-sc contact Sugar presence	15.197999000549316
-sc contact ion presence	14.020036697387695
-sc contact ligand presence	25.08087921142578
-sc contact long area	32.85995101928711
-sc contact long presence	66.56842041015625
-sc contact metal presence	13.775985717773438
-sc contact neighbor area	10.500353813171387
-sc contact neighbor presence	30.250165939331055
-sc contact short area	11.466959953308105
-sc contact short presence	18.257221221923828
-sc disulfide Homomer count	8.898637771606445
-sc disulfide short count	10.449052810668945
-sc hbond Homomer count	10.373019218444824
-sc hbond Homomer presence	13.70848274230957
-sc hbond Peptide count	10.510583877563477
-sc hbond Protein count	25.724084854125977
-sc hbond Protein presence	22.66756820678711
-sc hbond Sugar presence	13.654009819030762
-sc hbond ligand presence	18.086605072021484
-sc hbond neighbor count	13.544672966003418
-sc hbond neighbor presence	11.387495040893555
-sc hbond short count	15.997101783752441
-sc hydrophobic DNA count	11.567320823669434
-sc hydrophobic Homomer count	10.446435928344727
-sc hydrophobic Homomer presence	12.182785034179688
-sc hydrophobic Peptide count	11.66648006439209
-sc hydrophobic Protein count	15.341897964477539
-sc hydrophobic RNA count	19.71000862121582
-sc hydrophobic Sugar presence	10.204809188842773
-sc hydrophobic ligand presence	28.34773063659668
-sc hydrophobic long count	36.683502197265625
-sc hydrophobic long presence	148.72601318359375
-sc hydrophobic neighbor count	19.668088912963867
-sc hydrophobic neighbor presence	12.938417434692383
-sc hydrophobic short count	12.438605308532715
-sc hydrophobic short presence	56.80104064941406
-sc ionic DNA count	11.369453430175781
-sc ionic Homomer presence	11.482891082763672
-sc ionic Peptide count	10.705635070800781
-sc ionic Protein presence	13.251733779907227
-sc ionic RNA count	11.083078384399414
-sc ionic ligand presence	12.665133476257324
-sc ionic long count	27.316679000854492
-sc ionic long presence	27.454206466674805
-sc ionic neighbor presence	11.51697826385498
-sc ionic short count	17.0670108795166
-sc ionic short presence	13.466217994689941
-sc metal metal count	11.621258735656738
-sc neighbor degree	33.86466979980469
-sc pication Homomer presence	9.481245040893555
-sc pication Peptide count	8.002055168151855
-sc pication Protein presence	10.6275634765625
-sc pication RNA count	9.283308029174805
-sc pication ligand presence	12.539287567138672
-sc pication long count	12.097538948059082
-sc pication long presence	12.967769622802734
-sc pication neighbor presence	10.512269020080566
-sc pication short count	12.062124252319336
-sc pihydrogen Homomer presence	10.33350944519043
-sc pihydrogen Peptide count	11.935015678405762
-sc pihydrogen Protein presence	11.254800796508789
-sc pihydrogen ligand presence	21.06441307067871
-sc pihydrogen long count	10.414920806884766
-sc pihydrogen long presence	11.431238174438477
-sc pihydrogen neighbor count	12.66423511505127
-sc pihydrogen neighbor presence	10.459914207458496
-sc pihydrogen short count	10.611432075500488
-sc pihydrogen short presence	11.696733474731445
-sc pipi_parallel Homomer count	10.139387130737305
-sc pipi_parallel Protein presence	8.629878044128418
-sc pipi_parallel long count	10.976335525512695
-sc pipi_parallel neighbor count	8.347818374633789
-sc pipi_parallel short count	8.630785942077637
-sc pipi_t Homomer count	10.656133651733398
-sc pipi_t Peptide count	9.876838684082031
-sc pipi_t Protein presence	9.167572975158691
-sc pipi_t RNA count	9.832511901855469
-sc pipi_t ligand count	12.642662048339844
-sc pipi_t long count	11.595181465148926
-sc pipi_t long presence	11.395779609680176
-sc pipi_t neighbor presence	14.229381561279297
-sc pipi_t short count	12.770347595214844
-sc polar DNA presence	15.277111053466797
-sc polar Homomer count	13.232193946838379
-sc polar Homomer presence	15.210813522338867
-sc polar Peptide count	10.039774894714355
-sc polar Protein count	32.73941421508789
-sc polar Protein presence	48.38557434082031
-sc polar RNA count	12.432402610778809
-sc polar Sugar presence	13.248258590698242
-sc polar ligand presence	20.983003616333008
-sc polar long count	14.843856811523438
-sc polar long presence	26.76064682006836
-sc polar neighbor count	10.704276084899902
-sc polar neighbor presence	24.80649757385254
-sc polar short count	12.060769081115723
-sc polar short presence	16.555891036987305
-sc short degree	11.13514232635498
-sc weak_hbond DNA presence	10.262205123901367
-sc weak_hbond Homomer count	9.650494575500488
-sc weak_hbond Homomer presence	11.304167747497559
-sc weak_hbond Peptide count	8.644280433654785
-sc weak_hbond Protein count	15.743581771850586
-sc weak_hbond Protein presence	19.7687931060791
-sc weak_hbond Sugar presence	12.456830024719238
-sc weak_hbond ligand presence	19.21255111694336
-sc weak_hbond long count	17.520645141601562
-sc weak_hbond long presence	13.910093307495117
-sc weak_hbond neighbor count	11.346606254577637
-sc weak_hbond neighbor presence	11.18875789642334
-sc weak_hbond short count	10.825050354003906
-sc weak_polar DNA presence	24.967195510864258
-sc weak_polar Homomer count	10.174772262573242
-sc weak_polar Homomer presence	13.836708068847656
-sc weak_polar Peptide count	13.433784484863281
-sc weak_polar Protein count	22.979270935058594
-sc weak_polar Protein presence	36.02788543701172
-sc weak_polar RNA presence	13.563718795776367
-sc weak_polar Sugar presence	11.288761138916016
-sc weak_polar ligand presence	19.43114471435547
-sc weak_polar long count	21.097604751586914
-sc weak_polar neighbor count	12.34603500366211
-sc weak_polar neighbor presence	12.17769718170166
-sc weak_polar short count	12.766363143920898
-sc weak_polar short presence	11.438299179077148
-sc_rsa_std	22.1282958984375
-sidechain_location	149.13043212890625
-sidechain_surface_value	68.37107849121094
-simple_class	11.272571563720703
-ssa	14.497669219970703
-ssbond_length	13.780904769897461
-tco	13.613350868225098
+AA change	29.799362182617188
+AbsoluteComplexCentrality	12.831387519836426
+Aromatic change	9.78510570526123
+Blosum62	32.178565979003906
+Charged change	9.256498336791992
+Chemical distance	23.728702545166016
+Function Type	59.0545654296875
+Hydrophobic change	9.778966903686523
+KD mean	34.77652359008789
+LengthNormalizedCentrality	12.006254196166992
+MSA allel freq MSA gpw_close	17.16698455810547
+MSA allel freq MSA gpw_distant	52.33240509033203
+MSA allel freq MSA structural	39.4288330078125
+MSA depth MSA gpw_close	29.819856643676758
+MinMaxNormalizedComplexCentrality	11.821769714355469
+Mutant AA	24.76165008544922
+Mutant AA rate MSA structural	27.953432083129883
+Mutant AA rate gapless MSA gpw_close	19.47567367553711
+Mutant AA rate gapless MSA gpw_distant	186.12351989746094
+Mutant AA rate gapless MSA structural	37.14445495605469
+Negative charge change	9.860464096069336
+Other mutant AA rate MSA structural	28.844205856323242
+PSIC mutant AA MSA gpw_distant	70.11976623535156
+PSIC mutant AA MSA structural	48.47368621826172
+Positional median dPSIC MSA gpw_distant	81.46817016601562
+Positional median dPSIC MSA structural	26.91097068786621
+Protein Size	51.041629791259766
+Protein median dPSIC MSA gpw_close	22.09775161743164
+Protein median dPSIC MSA gpw_distant	20.068538665771484
+Relative Sequence Position	13.557055473327637
+Sequence Position Number	29.413402557373047
+Total change	27.855724334716797
+Volume mean	16.40498924255371
+WeightSum	65.38217163085938
+WeightedOutflowValueFirstPass	15.224418640136719
+Wildtype AA	13.90571403503418
+Wildtype AA rate MSA gpw_close	15.682221412658691
+Wildtype AA rate MSA gpw_distant	37.598182678222656
+Wildtype AA rate MSA structural	68.52468872070312
+Wildtype AA rate gapless MSA structural	16.84320068359375
+Window median dPSIC MSA gpw_close	15.40645694732666
+Window median dPSIC MSA structural	14.254273414611816
+alpha	11.473365783691406
+chain_dist	12.310670852661133
+cis_conformation	9.425040245056152
+cis_follower	11.897489547729492
+dPSIC MSA gpw_distant	120.95092010498047
+dPSIC MSA structural	45.183135986328125
+dna_dist	13.28571605682373
+gemme_evolEpi MSA gpw_close	17.326751708984375
+gemme_evolInd MSA structural	76.08424377441406
+inter_chain_dist_weighted_rsa	12.00146484375
+inter_chain_hom_degree	11.450098991394043
+inter_chain_interactions_median	10.891569137573242
+inter_chain_median_kd	12.60565185546875
+inter_chain_ppi_degree	16.531869888305664
+inter_link	9.966009140014648
+inter_ssbond	11.223855018615723
+intra_chain_dist_weighted_kd	12.558700561523438
+intra_chain_hom_degree	12.116244316101074
+intra_chain_interactions_dist_weighted	15.051153182983398
+intra_chain_interactions_median	13.49446964263916
+intra_chain_median_kd	12.848027229309082
+intra_chain_ppi_degree	13.678667068481445
+intra_link	11.774828910827637
+ion_dist	13.745889663696289
+kappa	12.989105224609375
+lig_dist	13.090723037719727
+link_length	11.202954292297363
+location	208.49398803710938
+mc Homomer degree	10.705805778503418
+mc Protein degree	16.589359283447266
+mc contact DNA presence	14.06793212890625
+mc contact Homomer area	10.549515724182129
+mc contact Homomer presence	12.29400634765625
+mc contact Peptide area	14.08337116241455
+mc contact Protein area	16.86730194091797
+mc contact RNA area	11.19167709350586
+mc contact Sugar presence	13.698708534240723
+mc contact ion presence	11.534598350524902
+mc contact long presence	32.59062957763672
+mc contact metal area	10.067509651184082
+mc contact neighbor area	12.470751762390137
+mc contact neighbor presence	10.981338500976562
+mc contact short presence	13.475083351135254
+mc hbond Homomer count	14.51570987701416
+mc hbond Peptide count	9.657426834106445
+mc hbond Protein presence	13.387707710266113
+mc hbond ligand count	11.200090408325195
+mc hbond neighbor presence	11.487921714782715
+mc hbond short count	11.2418794631958
+mc hydrophobic Homomer presence	11.645195007324219
+mc hydrophobic long presence	15.834098815917969
+mc hydrophobic neighbor presence	12.41221809387207
+mc ionic long count	9.6766357421875
+mc ionic short count	10.236231803894043
+mc long degree	16.434160232543945
+mc metal metal presence	11.363598823547363
+mc neighbor degree	11.561222076416016
+mc pihydrogen Homomer count	10.124059677124023
+mc pihydrogen Protein presence	8.085302352905273
+mc pihydrogen RNA presence	8.678410530090332
+mc pihydrogen ligand count	13.759732246398926
+mc pihydrogen long presence	10.869255065917969
+mc pihydrogen neighbor count	11.181098937988281
+mc pihydrogen short count	13.005297660827637
+mc polar DNA count	10.700413703918457
+mc polar Homomer count	11.910962104797363
+mc polar Homomer presence	12.061013221740723
+mc polar Peptide count	10.87073040008545
+mc polar Protein count	16.019672393798828
+mc polar Protein presence	14.431532859802246
+mc polar RNA count	9.200713157653809
+mc polar Sugar presence	9.489541053771973
+mc polar ligand count	12.05808162689209
+mc polar long count	11.945206642150879
+mc polar long presence	17.55208969116211
+mc polar neighbor count	9.893221855163574
+mc polar neighbor presence	10.918540954589844
+mc polar short presence	12.35842514038086
+mc weak_hbond DNA presence	8.743375778198242
+mc weak_hbond Homomer count	10.178299903869629
+mc weak_hbond Peptide count	9.220446586608887
+mc weak_hbond Protein presence	15.29451847076416
+mc weak_hbond RNA count	7.680980682373047
+mc weak_hbond Sugar presence	11.607803344726562
+mc weak_hbond ligand presence	10.97488784790039
+mc weak_hbond long count	16.375289916992188
+mc weak_hbond neighbor count	12.665299415588379
+mc weak_hbond neighbor presence	11.724977493286133
+mc weak_hbond short count	12.176188468933105
+mc weak_polar DNA count	9.425871849060059
+mc weak_polar Homomer count	11.63021469116211
+mc weak_polar Homomer presence	12.50847339630127
+mc weak_polar Peptide count	7.364463806152344
+mc weak_polar Protein count	16.369712829589844
+mc weak_polar Protein presence	19.49005699157715
+mc weak_polar RNA count	7.860690593719482
+mc weak_polar Sugar presence	10.230799674987793
+mc weak_polar ligand presence	11.735239028930664
+mc weak_polar long count	12.650094985961914
+mc weak_polar long presence	18.047147750854492
+mc weak_polar neighbor count	10.025315284729004
+mc weak_polar neighbor presence	10.63239860534668
+mc weak_polar short count	10.33801555633545
+mc weak_polar short presence	12.503628730773926
+metal_dist	11.49997615814209
+modres	10.710150718688965
+phi	12.485452651977539
+rna_dist	11.39188289642334
+sc Homomer degree	21.138824462890625
+sc Protein degree	24.463443756103516
+sc contact DNA presence	12.823580741882324
+sc contact Homomer area	12.795258522033691
+sc contact Homomer presence	13.071697235107422
+sc contact Peptide area	14.060322761535645
+sc contact Protein area	23.67804527282715
+sc contact RNA area	14.949543952941895
+sc contact ion presence	12.371274948120117
+sc contact ligand presence	15.794340133666992
+sc contact long area	36.318939208984375
+sc contact long presence	59.33430480957031
+sc contact metal presence	12.7765474319458
+sc contact neighbor area	10.779794692993164
+sc contact neighbor presence	14.145978927612305
+sc contact short presence	14.085135459899902
+sc disulfide Homomer count	10.371922492980957
+sc disulfide Peptide count	7.683877944946289
+sc disulfide Protein count	8.462852478027344
+sc disulfide long presence	15.465668678283691
+sc hbond Homomer count	11.557378768920898
+sc hbond Homomer presence	12.42909049987793
+sc hbond Peptide count	10.248225212097168
+sc hbond Protein count	16.099205017089844
+sc hbond Protein presence	20.708398818969727
+sc hbond Sugar presence	9.639030456542969
+sc hbond ligand presence	11.748364448547363
+sc hbond long count	10.268329620361328
+sc hbond neighbor count	11.928205490112305
+sc hbond neighbor presence	10.401636123657227
+sc hbond short count	11.085108757019043
+sc hbond short presence	11.221345901489258
+sc hydrophobic DNA count	9.903634071350098
+sc hydrophobic Homomer count	10.554167747497559
+sc hydrophobic Homomer presence	13.101731300354004
+sc hydrophobic Peptide count	15.800154685974121
+sc hydrophobic Protein count	16.898386001586914
+sc hydrophobic Protein presence	20.367137908935547
+sc hydrophobic RNA count	10.460345268249512
+sc hydrophobic Sugar presence	9.447881698608398
+sc hydrophobic ligand presence	20.6812744140625
+sc hydrophobic long count	30.47397232055664
+sc hydrophobic neighbor count	9.129251480102539
+sc hydrophobic neighbor presence	10.565948486328125
+sc hydrophobic short count	11.855348587036133
+sc hydrophobic short presence	29.77766227722168
+sc ionic Peptide count	9.709616661071777
+sc ionic Protein presence	13.434723854064941
+sc ionic RNA count	10.657689094543457
+sc ionic ion count	13.333084106445312
+sc ionic ligand presence	10.641449928283691
+sc ionic long count	21.01303482055664
+sc ionic long presence	16.354209899902344
+sc ionic neighbor presence	8.75292682647705
+sc ionic short count	17.30398178100586
+sc metal metal count	9.637843132019043
+sc neighbor degree	10.892349243164062
+sc pication Homomer presence	11.077154159545898
+sc pication Peptide count	9.008963584899902
+sc pication Protein presence	12.482534408569336
+sc pication RNA presence	8.45275592803955
+sc pication ligand presence	8.8002290725708
+sc pication long count	10.895601272583008
+sc pication long presence	13.429701805114746
+sc pication neighbor count	10.53725528717041
+sc pication short count	10.878395080566406
+sc pihydrogen DNA count	7.373234748840332
+sc pihydrogen Homomer presence	11.69034481048584
+sc pihydrogen Peptide count	9.386801719665527
+sc pihydrogen Protein presence	13.664913177490234
+sc pihydrogen RNA count	15.104849815368652
+sc pihydrogen ligand presence	11.328532218933105
+sc pihydrogen long count	17.076391220092773
+sc pihydrogen long presence	11.748468399047852
+sc pihydrogen neighbor count	10.678389549255371
+sc pihydrogen neighbor presence	10.409924507141113
+sc pihydrogen short count	10.24349594116211
+sc pihydrogen short presence	11.367816925048828
+sc pipi_parallel Protein count	8.561378479003906
+sc pipi_parallel long count	15.33658218383789
+sc pipi_parallel neighbor count	9.083754539489746
+sc pipi_parallel short presence	10.011974334716797
+sc pipi_t Homomer count	9.083700180053711
+sc pipi_t Peptide count	10.480304718017578
+sc pipi_t Protein presence	11.41560173034668
+sc pipi_t ligand presence	7.581374168395996
+sc pipi_t long count	11.015484809875488
+sc pipi_t long presence	11.948612213134766
+sc pipi_t neighbor presence	9.705423355102539
+sc pipi_t short count	9.997435569763184
+sc polar DNA presence	12.145959854125977
+sc polar Homomer count	15.380615234375
+sc polar Homomer presence	15.173263549804688
+sc polar Peptide count	10.72635269165039
+sc polar Protein count	30.96935272216797
+sc polar Protein presence	24.693021774291992
+sc polar RNA count	13.464106559753418
+sc polar Sugar presence	11.058280944824219
+sc polar ion count	8.876701354980469
+sc polar ligand presence	12.068580627441406
+sc polar long count	12.591094017028809
+sc polar long presence	13.059601783752441
+sc polar neighbor count	10.60515022277832
+sc polar neighbor presence	16.78877067565918
+sc polar short count	10.648468017578125
+sc polar short presence	11.083040237426758
+sc short degree	11.828958511352539
+sc weak_hbond DNA presence	9.43993854522705
+sc weak_hbond Homomer count	10.00778579711914
+sc weak_hbond Homomer presence	11.536346435546875
+sc weak_hbond Peptide count	9.421408653259277
+sc weak_hbond Protein count	19.27566909790039
+sc weak_hbond Protein presence	26.734947204589844
+sc weak_hbond Sugar presence	10.77731704711914
+sc weak_hbond ligand presence	14.83188533782959
+sc weak_hbond long count	24.33834457397461
+sc weak_hbond long presence	18.609172821044922
+sc weak_hbond neighbor count	10.609225273132324
+sc weak_hbond neighbor presence	10.039447784423828
+sc weak_hbond short count	11.118456840515137
+sc weak_polar DNA presence	9.931474685668945
+sc weak_polar Homomer count	13.567529678344727
+sc weak_polar Homomer presence	12.822686195373535
+sc weak_polar Peptide count	9.978492736816406
+sc weak_polar Protein count	19.890661239624023
+sc weak_polar RNA count	10.348118782043457
+sc weak_polar Sugar presence	9.824198722839355
+sc weak_polar ligand presence	15.581387519836426
+sc weak_polar long count	21.187864303588867
+sc weak_polar neighbor count	9.737276077270508
+sc weak_polar neighbor presence	10.646090507507324
+sc weak_polar short count	9.475997924804688
+sc weak_polar short presence	12.695218086242676
+sc_rsa_std	17.683780670166016
+sidechain_location	220.07913208007812
+sidechain_surface_value	81.31549835205078
+simple_class	11.520395278930664
+ssa	14.427372932434082
+ssbond_length	10.500420570373535
+tco	13.516183853149414

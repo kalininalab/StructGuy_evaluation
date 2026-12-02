@@ -662,7 +662,21 @@ def main(path_to_base_model, n_dms_ids=None, overwrite=False, evaluate_baseline=
         pivoted_header_fields += [f'{scheme_label} fold', f'{scheme_label} predicted value (refit)', f'{scheme_label} predicted value (baseline)']
     prediction_lines = ['\t'.join(pivoted_header_fields) + '\n']
 
+    # Claim mode (env SUPERVISED_CLAIM=1): several workers (one per GPU server) share the assays; a worker takes an assay
+    # by creating {benchmark_root}/claims/<dms_id> (mkdir is atomic, also on NFS) and skips the assays other workers took.
+    # A final run without claim mode reads every split from its cached result.tsv and writes the complete tables.
+    claim_mode = os.environ.get('SUPERVISED_CLAIM') == '1'
+    if claim_mode:
+        os.makedirs(f'{benchmark_root}/claims', exist_ok=True)
+
     for dms_id in target_dms_ids:
+        if claim_mode:
+            try:
+                os.mkdir(f'{benchmark_root}/claims/{dms_id}')
+            except FileExistsError:
+                continue
+            with open(f'{benchmark_root}/claims/{dms_id}/host', 'w') as f:
+                f.write(f'{os.uname().nodename} {time.strftime("%F %T")}\n')
         path_to_csv = f'{path_to_cv_folds_folder}/{dms_id}.csv'
         if not os.path.isfile(path_to_csv):
             print(f'No CV fold file found for {dms_id}, skipping')

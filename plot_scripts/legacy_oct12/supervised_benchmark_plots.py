@@ -160,7 +160,7 @@ def main():
     if len(sys.argv) > 1:
         refit_file = sys.argv[1]
     else:
-        refit_file = f'{benchmarks_folder}/supervised/refit_cv_splits/goldstandard_strict_v5_2_df_legacy_ot/supervised_refit_benchmark_summary_20261123_022135.tsv'
+        refit_file = f'{benchmarks_folder}/supervised/refit_cv_splits/goldstandard_strict_v5_2_df_legacy_ot/supervised_refit_benchmark_summary_20261202_165127.tsv'
 
     if len(sys.argv) > 2:
         merged_scores_file = sys.argv[2]

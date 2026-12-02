@@ -96,8 +96,8 @@ def evaluate_clinvar(path):
     mean_auc = calc_protein_wise_corr(y_true, y_pred, ids, roc_auc_score, mono_return_score_function=True)[1]
     print(f'ProteinGym clinical substitutions: {path}')
     print(f'  variants: {len(y_true)} (missing {missing}), proteins: {len({i[0] for i in ids})}')
-    print(f'  mean protein-wise ROC AUC: {mean_auc:.4f} (released: 0.8796), pooled: {roc_auc_score(y_true, y_pred):.4f}'
-          ' (released: 0.8808)')
+    print(f'  mean protein-wise ROC AUC: {mean_auc:.4f} (released: 0.9066), pooled: {roc_auc_score(y_true, y_pred):.4f}'
+          ' (released: 0.9239)')
 
 
 if __name__ == '__main__':

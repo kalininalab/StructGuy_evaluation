@@ -2,8 +2,9 @@
 
 ## Legacy release `legacy-oct12-v1`
 
-The joined release `legacy-oct12-v1` reproduces the StructGuy model with the code state of 12 October 2026, trained on
-the goldstandard `goldstandard_strict_v5_2_df`, and its benchmarks: ProteinGym zero-shot, ProteinGym supervised (refit on
+The joined release `legacy-oct12-v1` has the StructGuy model with the code state of 12 October 2026, plus the
+structural-alignment MSA features and the bug fixes in the StructGuy changelog of the release, trained on the goldstandard
+`goldstandard_strict_v5_2_df`. It also has the model's benchmarks: ProteinGym zero-shot, ProteinGym supervised (refit on
 the random, modulo and contiguous splits) and ProteinGym clinical substitutions. The same tag marks the matching commits in
 the three repositories:
 
@@ -17,14 +18,28 @@ the three repositories:
 
 | Benchmark | StructGuy legacy-oct12-v1 |
 |---|---|
-| ProteinGym zero-shot, mean Spearman over 217 assays | 0.5018 (median 0.5056) |
-| ProteinGym supervised refit, mean Spearman over 217 assays | 0.5166 (random 0.5760, modulo 0.5049, contiguous 0.4690) |
-| Zero-shot baseline on the same folds | 0.4957 |
-| ProteinGym clinical substitutions, mean protein-wise ROC AUC (2,525 proteins) | 0.8796 (pooled 0.8808) |
+| ProteinGym zero-shot, mean Spearman over 217 assays | 0.5356 (median 0.5495; mean of the function-type means 0.5107) |
+| ProteinGym supervised refit, mean Spearman over 217 assays | 0.6180 (random 0.6970, modulo 0.5896, contiguous 0.5673; mean of the function-type means 0.6010) |
+| Without refit, on the same folds | 0.5307 (mean of the function-type means 0.5148) |
+| ProteinGym clinical substitutions, mean protein-wise ROC AUC (2,525 proteins) | 0.9066 (pooled 0.9239) |
+
+Supervised benchmark: for every assay and split scheme, the model is refit on four folds and predicts the fifth. The
+predictions of the five test folds are pooled into one Spearman correlation per assay and scheme, and an assay's result
+is the mean over the three schemes. Two small assays (F7YBW8_MESOW_Aakre_2015, SPG1_STRSG_Wu_2016) have only four folds
+per scheme in the ProteinGym fold files. The supervised benchmark scores the variants of the ProteinGym fold files, so
+its results without refit differ from the zero-shot ones. Mean Spearman per ProteinGym function type:
+
+| Function type | Assays | Zero-shot | Without refit | Refit |
+|---|---|---|---|---|
+| Activity | 43 | 0.513 | 0.515 | 0.586 |
+| Binding | 13 | 0.417 | 0.470 | 0.557 |
+| Expression | 18 | 0.493 | 0.484 | 0.574 |
+| OrganismalFitness | 77 | 0.479 | 0.475 | 0.574 |
+| Stability | 66 | 0.651 | 0.631 | 0.714 |
 
 Per-assay values: `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217/legacy217_vs_current_per_dms.tsv`
 (zero-shot, next to the newer StructGuy models and the ProteinGym zero-shot models) and
-`benchmarks/supervised/refit_cv_splits/goldstandard_strict_v5_2_df_legacy_ot/supervised_refit_benchmark_summary_20261123_022135.tsv`
+`benchmarks/supervised/refit_cv_splits/goldstandard_strict_v5_2_df_legacy_ot/supervised_refit_benchmark_summary_20261202_165127.tsv`
 (supervised). The figures are in `plot_scripts/legacy_oct12/`, the predictions in `benchmarks/legacy_oct12/`
 (protein ID, SAV, predicted effect value, tree STD).
 
@@ -36,13 +51,14 @@ split of the release and with `--random_split`.
 
 | Model | Split | All features | No structural | No evolutionary |
 |---|---|---|---|---|
-| XGBoost | DataSAIL | 0.5018 (release model) | 0.5069 | 0.3618 |
-| LASSO | DataSAIL | 0.4930 | 0.4590 | 0.4232 |
-| LASSO | Random | 0.4747 | 0.4871 | 0.4130 |
+| XGBoost | DataSAIL | 0.5356 (release model) | 0.5089 | 0.5109 |
+| LASSO | DataSAIL | 0.5016 | 0.4846 | 0.4782 |
+| LASSO | Random | 0.4843 | 0.4871 | 0.4656 |
 
-Assay by assay, neither the XGBoost model without structural features nor the LASSO model with all features differs
-significantly from the release model (Wilcoxon p = 0.33 and 0.29). The release model is better than XGBoost without
-evolutionary features on 206 of the 217 assays (p = 3e-35). Per assay: `ablation_per_dms.tsv` in
+"No structural" drops the structural-alignment MSA features as well: they count as structural features, although
+they come from PSIC and GEMME. "No evolutionary" keeps them. Assay by assay, the release model is better than every
+other model (Wilcoxon p at most 5e-8): than XGBoost without structural features on 143 of the 217 assays, than XGBoost
+without evolutionary features on 165 and than LASSO with all features on 171. Per assay: `ablation_per_dms.tsv` in
 `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/`.
 
 #### Leakage of the earlier goldstandard
@@ -55,14 +71,15 @@ hit in `goldstandard_strict_v5_df` has at least 35 % identity
 
 | Assays | N | v5_df model | Release model | Mean difference | Release model better |
 |---|---|---|---|---|---|
-| Leaked (identity >= 0.35) | 59 | 0.6302 | 0.5746 | -0.0556 | 2/59 |
-| Not leaked | 158 | 0.5043 | 0.4746 | -0.0297 | 35/158 |
-| All | 217 | 0.5386 | 0.5018 | -0.0368 | 37/217 |
+| Leaked (identity >= 0.35) | 59 | 0.6302 | 0.6171 | -0.0131 | 20/59 |
+| Not leaked | 158 | 0.5043 | 0.5052 | +0.0009 | 74/158 |
+| All | 217 | 0.5386 | 0.5356 | -0.0029 | 94/217 |
 
 The two models differ in more than the removed entries: `goldstandard_strict_v5_2_df` is a newer goldstandard version
 (112 entries of `goldstandard_strict_v5_df` are gone, 76 are new, 860,574 instead of 557,159 variants), and the feature
-tables and the code differ. The not-leaked assays are the control for these differences. The leaked assays lose 0.026
-more than the not-leaked ones (Mann-Whitney p = 0.0002). Per assay: `leakage_v5_vs_legacy_per_dms.tsv` in
+tables and the code differ. The not-leaked assays are the control for these differences: on them the two models are
+equal (Wilcoxon p = 0.63). The leaked assays lose 0.014 more than the not-leaked ones (Mann-Whitney p = 0.026), most
+of it on the 42 assays with a hit of at least 95 % identity (-0.020). Per assay: `leakage_v5_vs_legacy_per_dms.tsv` in
 `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217/`.
 
 ### Hardware
@@ -149,11 +166,10 @@ project configuration into every subfolder (templates in `benchmarks/legacy_oct1
        --proteingym $W/proteingym_substitutions_legacy_217/predictions_by_goldstandard_strict_v5_2_df_legacy_ot.tsv \
        --clinvar $W/pg_clinvar_legacy/predictions_by_goldstandard_strict_v5_2_df_legacy_ot.tsv
    ```
-   We ran these steps on the Zenodo files on one V100. The ProteinGym prediction took 2 hours and the ClinVar
-   prediction 4.5 hours, most of it spent reading the tables. The predicted values were identical to the released ones
-   (2,465,046 and 1,798,909 rows, largest difference 0). The evaluation gives the released results: mean Spearman 0.5018 and median
-   0.5056 over 217 assays, and a mean protein-wise ROC AUC of 0.8796 (pooled 0.8808). The column `Tree STD` (the
-   standard deviation over the trees) differs slightly between runs on the GPU, by up to 0.011.
+   The evaluation gives the released results: mean Spearman 0.5356 and median 0.5495 over 217 assays (2,465,046
+   predicted rows), and a mean protein-wise ROC AUC of 0.9066 (pooled 0.9239, 1,798,909 rows). On one V100, the release
+   predictions took 1.7 hours for ProteinGym and 4.7 hours for ClinVar, most of it spent reading the tables. The column
+   `Tree STD` (the standard deviation over the trees) differs slightly between runs on the GPU.
 2. Supervised benchmark (GPU): `setup_reenact.sh` links the ProteinGym table into
    `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217/`, where the benchmark
    reads it. After the path replacement of setup step 5:
@@ -162,20 +178,18 @@ project configuration into every subfolder (templates in `benchmarks/legacy_oct1
    python supervised_benchmark_legacy_217.py $M all
    ```
    It refits the model on the training folds of all 217 assays and three split schemes (one refit per fold) and
-   predicts the held-out folds; a full run took 33 hours on one V100. `python supervised_benchmark_legacy_217.py $M 5`
-   runs the first 5 assays only. The refits read the hyperparameters from
+   predicts the held-out folds. The release run took 3.2 days, most of it on two V100s (see *Pipeline*, step 6).
+   `python supervised_benchmark_legacy_217.py $M 5` runs the first 5 assays only. The refits read the hyperparameters from
    `configs_and_parameters/structguy_hyperparameters_for_goldstandard.conf`, as in the release run.
 3. Training (GPU):
    ```
    structguy build_model -i $W/goldstandard_strict_v5_2_df_legacy/goldstandard_strict_v5_2_df_legacy.structguy_project.conf --nocv --nohpo --gpu 1 --extmem --vram 0.7 --slice_by_slice --hp $W/hp_legacy_oct12.conf -n 64
    ```
    The flags are explained in the StructGuy README. The model is written to `$W/goldstandard_strict_v5_2_df_legacy/`;
-   the release training took 13 minutes on a V100.
-   The training on the GPU is not deterministic: a rerun gives a similar model, not the released one. In our rerun from
-   the Zenodo files (26 minutes, the same hyperparameters), the feature filter after the first round kept 14 different
-   features out of 281, and the retrained model reached a mean Spearman of 0.4840 (median 0.4956) on the 217 assays,
-   against 0.5018 (0.5056) of the released model, with differences of up to 0.23 for single assays. To reproduce the
-   published numbers, predict with the released model (step 1).
+   the release training took 49 minutes on a V100, including the parsing of the feature table.
+   The training on the GPU is not deterministic: a rerun gives a similar model, not the released one. The feature filter
+   after the first round can keep other features, and single assays can differ by several tenths in Spearman. To
+   reproduce the published numbers, predict with the released model (step 1).
 
 ### Pipeline
 The steps of the release runs in order, each with its folder, from the StructMAn runs on. The `run_*.sh` scripts in
@@ -187,21 +201,27 @@ one GPU. To start from the processed feature tables instead, see the previous se
    `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions/`, and of ProteinGym clinical
    substitutions (`datasets/ProteinGym_ClinVar/Output/pg_clinvar_legacy/run_structman_deep.sh`, output in
    `Output/pg_clinvar/`). The StructMAn changelog of the release names the StructMAn states that computed these tables.
+   All three runs used `--fetch_alignments`: the structure alignments in `alignments_deep/` next to each feature table
+   are the input of the structural-alignment MSA features.
 2. **Goldstandard features and training**, `datasets/Goldstandard/Output/goldstandard_strict_v5_2_df_legacy/`:
    `run_generate_features.sh`, then `run_build_model.sh` (hyperparameters `configs_and_parameters/hp_for_ptt_xgb.conf`;
    the keys `local_features_N` and `feat_impact_z` are not known to this StructGuy version and are ignored.
    `configs_and_parameters/hp_legacy_oct12.conf` is the same file without them, as the training wrote it to
    `hyperparameters.conf`).
 3. **ProteinGym features**, `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy/`:
-   `run_generate_features.sh`, then `run_predict.sh`. The prediction writes the processed feature table
-   `proteingym_substitutions_legacy_structguy_features_processed.tsv` used in the next step. Its predictions cover the
+   `run_generate_features.sh`, then `run_predict.sh` (with `--overwrite`, so it parses the feature table anew). The
+   prediction writes the processed feature table `proteingym_substitutions_legacy_structguy_features_processed.tsv` used
+   in the next step. Its predictions cover the
    187 StructMAn proteins and are not the release result (see step 4).
 4. **ProteinGym, one entry per assay**, `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217/`.
    StructMAn merges input entries with identical sequences, so 54 of the 217 ProteinGym assays share 24 proteins, with the
    mean target value of the group and the function type of one assay. `build_217_assay_table.py` and
    `build_217_assay_multi_savs.py` split them again: every assay gets its own rows, its own measured targets and its own
-   function type. `run_predict_and_supervised.sh` then predicts the 217 assays and runs the supervised benchmark (step 6).
-   `compare_legacy217_vs_current.py` computes the per-assay Spearman correlations.
+   function type. `compare_legacy217_vs_current.py` computes the per-assay Spearman correlations.
+   `run_production_zero_shot.sh` runs steps 3 and 4 in order: predict, split, predict the 217 assays, compare. The
+   release predictions come from `run_production_repredict.sh`, which repeats the prediction of the 217 assays with the
+   fix of StructGuy c5a194e on the same processed table. `run_predict_and_supervised.sh` is the call of the first
+   release run, which also ran the supervised benchmark.
 5. **ProteinGym clinical substitutions**, `datasets/ProteinGym_ClinVar/Output/pg_clinvar_legacy/`, with two fixes of the
    StructMAn output before the feature generation:
    - `fix_primary_protein_ids.sh`: for 149 proteins StructMAn wrote the ID of another input with the same sequence into
@@ -209,14 +229,26 @@ one GPU. To start from the processed feature tables instead, see the previous se
    - GEMME gives all-zero scores for MSA folders with a dot in their name (the RefSeq IDs). `gemme_rerun/prepare_gemme_rerun.py`
      copies the MSAs into dotless folders, `gemme_rerun/run_all.sh` runs GEMME on them (docker image
      `elodielaine/gemme:gemme`) and `gemme_rerun/build_private_msas.py` builds the `msas` folder the configuration points to.
+     The release StructGuy runs GEMME in dotless folders by itself (StructGuy 28e5c5b); the rerun was needed for the
+     StructGuy version of the first run.
 
-   Then `run_features_and_predict.sh`, and `evaluate_clinvar_legacy.py <predictions>` for the ROC AUCs
-   (`clinvar_auc_gemme_fixed.log`).
+   Then `run_generate_features.sh` and `run_predict.sh` (`run_features_and_predict.sh` runs both), and
+   `evaluate_clinvar_legacy.py <predictions>` for the ROC AUCs (`clinvar_auc_structural_msa.log`; the first run without
+   the structural-alignment MSA features in `clinvar_auc_gemme_fixed.log`). During the feature generation, JET looped
+   forever on the structural alignments of three proteins (NP_065069_1, NP_938012_2, NP_002078_1) and blocked the 21
+   alignments queued behind them in their containers. `gemme_rescue/run_gemme_rescue.sh` ran these 21 alignments
+   (`gemme_rescue/rescue_list.txt`) in their own containers. The three proteins have no structural GEMME features. The
+   release StructGuy limits every GEMME run with `gemme_timeout` (StructGuy 57d6a9f). `queue_predict_mickey.sh` is the
+   call of the release prediction and evaluation.
 6. **Supervised benchmark**, `benchmarks/supervised/refit_cv_splits/goldstandard_strict_v5_2_df_legacy_ot/`:
    `supervised_benchmark_legacy_217.py <model.dump> all` (called by `run_predict_and_supervised.sh`) refits the model on
    every fold of the three ProteinGym split schemes and predicts the held-out fold. It caches every fold under
-   `<DMS_id>/<scheme>/fold_<k>/` and continues from there when restarted. `supervised_benchmark_legacy.py` is the earlier
-   version on the merged table (187 proteins).
+   `<DMS_id>/<scheme>/fold_<k>/` and continues from there when restarted. With `SUPERVISED_CLAIM=1`, several workers
+   share the assays: each claims an assay with an atomic `mkdir` in `claims/` and skips the assays of the others. A
+   final run without claim mode reads all cached folds and writes the tables. The release run used
+   `run_supervised_claim.sh` with one worker on each of two GPU servers (`run_pipeline_minnie.sh`, which also starts the
+   final run, and `queue_mickey_worker.sh`). `supervised_benchmark_legacy.py` is the earlier version on the merged table
+   (187 proteins).
 7. **Figures**, `plot_scripts/legacy_oct12/`: `make_box_plot.py` (ProteinGym zero-shot, from `model_dms_corr_matrix.tsv`,
    whose StructGuy column is the legacy column of `legacy217_vs_current_per_dms.tsv`), `supervised_benchmark_plots.py`
    (supervised) and `make_clinvar_benchmark_lot.py` (clinical substitutions).
@@ -238,8 +270,9 @@ one GPU. To start from the processed feature tables instead, see the previous se
   the Ray jobs of the other run.
 - The exact StructMAn calls of the goldstandard and ProteinGym feature tables (step 1) were not recorded; they ran in deep
   mode like `run_structman_deep.sh`.
-- The ClinVar AUCs of the newer StructGuy models in `clinvar_auc_gemme_fixed.log` (`goldstandard_strict_ptt`,
-  `goldstandard_strict_v5_df_ot`) were predicted with the all-zero GEMME scores and are understated.
+- The ClinVar AUCs of the newer StructGuy models in `clinvar_auc_gemme_fixed.log` and `clinvar_auc_structural_msa.log`
+  (`goldstandard_strict_ptt`, `goldstandard_strict_v5_df_ot`) were predicted with the all-zero GEMME scores and are
+  understated.
 
 ## Setup:
 
