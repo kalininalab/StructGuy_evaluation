@@ -11,7 +11,7 @@ the three repositories:
 | Repository | Tag | Content |
 |---|---|---|
 | [StructMAn](https://github.com/kalininalab/StructMAn) | `legacy-oct12-v1` | StructMAn 3.0.0 (also tagged `3.0.0`) |
-| [structguy](https://github.com/kalininalab/structguy) | `legacy-oct12-v1` | StructGuy 1.0.2 (branch `legacy_oct12`) |
+| [structguy](https://github.com/kalininalab/structguy) | `legacy-oct12-v1` | StructGuy 1.1.0 (branch `legacy_oct12`) |
 | [StructGuy_evaluation](https://github.com/kalininalab/StructGuy_evaluation) | `legacy-oct12-v1` | This branch (`legacy-oct12`) |
 
 ### Results
@@ -104,7 +104,7 @@ without StructMAn and without the feature generation.
 | `pg_clinvar_legacy_structguy_features_processed.tsv.gz` | ProteinGym clinical substitutions |
 | `pg_clinvar_protein_sequences_fixed_ids.fasta` | Sequences of the clinical substitutions |
 | `md5sums.txt` | md5 sums of the unpacked files |
-| `structguy_legacy-oct12-v1_image.tar.zst` | Container image with StructMAn 3.0.0 and StructGuy 1.0.2 installed (see setup step 2) |
+| `structguy_legacy-oct12-v1_image.tar.zst` | Container image with StructMAn 3.0.0 and StructGuy 1.1.0 installed (see setup step 2) |
 
 ### Setup
 1. Install StructMAn at the tag: `git clone https://github.com/kalininalab/StructMAn.git`, `git checkout legacy-oct12-v1`,
