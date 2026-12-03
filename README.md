@@ -51,21 +51,30 @@ values were not affected and did not change.
 
 #### Ablation study and LASSO baseline
 Mean Spearman over the 217 ProteinGym assays (zero-shot). The models are trained on `goldstandard_strict_v5_2_df` with the
-same calls as the release model: XGBoost with `--ablation` (no structural features) or `--no_evo` (no evolutionary
-features), and LASSO (`structguy build_lasso`) with all features, `--ablation` or `--no_evo`, each with the DataSAIL
-split of the release and with `--random_split`.
+same calls as the release model: XGBoost with `--ablation` (no structural features), `--no_evo` (no evolutionary
+features) or `--no_interaction` (no interaction features), and LASSO (`structguy build_lasso`) with all features,
+`--ablation` or `--no_evo`, each with the DataSAIL split of the release and with `--random_split`.
 
-| Model | Split | All features | No structural | No evolutionary |
-|---|---|---|---|---|
-| XGBoost | DataSAIL | 0.5356 (release model) | 0.5089 | 0.5109 |
-| LASSO | DataSAIL | 0.5016 | 0.4846 | 0.4782 |
-| LASSO | Random | 0.4843 | 0.4871 | 0.4656 |
+| Model | Split | All features | No structural | No evolutionary | No interaction |
+|---|---|---|---|---|---|
+| XGBoost | DataSAIL | 0.5356 (release model) | 0.5089 | 0.5109 | 0.5346 |
+| LASSO | DataSAIL | 0.5016 | 0.4846 | 0.4782 | |
+| LASSO | Random | 0.4843 | 0.4871 | 0.4656 | |
 
 "No structural" drops the structural-alignment MSA features as well: they count as structural features, although
 they come from PSIC and GEMME. "No evolutionary" keeps them. Assay by assay, the release model is better than every
 other model (Wilcoxon p at most 5e-8): than XGBoost without structural features on 143 of the 217 assays, than XGBoost
-without evolutionary features on 165 and than LASSO with all features on 171. Per assay: `ablation_per_dms.tsv` in
-`datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/`.
+without evolutionary features on 165 and than LASSO with all features on 171. "No interaction" drops the feature
+groups `PPI contacts` (contacts to other protein chains and homomers) and `non-PPI contacts` (contacts to ligands,
+ions, metals, sugars, DNA, RNA and peptides): 534 of the feature table's columns, 134 of the 290 features the release
+model kept after its feature filter. The model without them keeps 157 features, and its result hardly differs:
+mean Spearman 0.5346 against 0.5356 (median 0.5457 against 0.5495). The release model is better on 115 of the 217
+assays (Wilcoxon p = 0.23, mean difference 0.0011). On these assays, the interaction features add nothing measurable
+to the zero-shot prediction. `--no_interaction` is in the StructGuy branch `legacy_oct12` after release 1.1.0
+(structguy 113f2d1). Per assay: `ablation_per_dms.tsv` in
+`datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/`; `ablation_summary.tsv`
+next to it has the mean and median of every model, and `compare_ablation.py` prints the per-assay comparison with the
+release model.
 
 #### Leakage of the earlier goldstandard
 `goldstandard_strict_v5_df`, the goldstandard of the earlier StructGuy models, contained entries similar to ProteinGym
@@ -271,6 +280,8 @@ one GPU. To start from the processed feature tables instead, see the previous se
    predicts the 217 assays with all of them. With `--overwrite`, every run parses the unprocessed feature table of the
    release with its filter and writes its own processed tables. The release run moved the three `--random_split` LASSO
    fits to a second machine (`run_lasso_pluto.sh`, `run_lasso_mickey_rest.sh`; `pipeline.log`, `pipeline_pluto.log`).
+   `run_no_interaction_mickey.sh` trains and predicts the XGBoost model with `--no_interaction` (StructGuy branch
+   `legacy_oct12` at 113f2d1 or later; `pipeline_no_interaction.log`).
    `compare_ablation.py` in `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/`
    computes the table above. The models and their predictions are not part of this repository.
 9. **Leakage comparison**: `leakage_v5_vs_legacy.py` in `proteingym_substitutions_legacy_217/`. It needs the

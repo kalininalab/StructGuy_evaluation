@@ -1,0 +1,158 @@
+Feature	Importance
+AA change	31.686138153076172
+AbsoluteComplexCentrality	24.080177307128906
+Aromatic change	19.242889404296875
+Blosum62	25.621450424194336
+Chemical distance	13.388028144836426
+Function Type	101.32857513427734
+Hydrophobic change	12.830682754516602
+KD mean	15.2694730758667
+LengthNormalizedCentrality	12.439908981323242
+MSA allel freq MSA gpw_close	23.474069595336914
+MSA allel freq MSA structural	70.1582260131836
+MSA depth MSA gpw_close	40.585533142089844
+MSA depth MSA gpw_distant	22.799711227416992
+MinMaxNormalizedComplexCentrality	14.196685791015625
+Mutant AA	24.50263214111328
+Mutant AA rate MSA structural	31.76021957397461
+Mutant AA rate gapless MSA gpw_close	19.963863372802734
+Mutant AA rate gapless MSA gpw_distant	88.33889770507812
+Mutant AA rate gapless MSA structural	23.612241744995117
+Negative charge change	9.933540344238281
+Other mutant AA rate MSA structural	49.15000915527344
+PSIC mutant AA MSA gpw_close	27.336801528930664
+PSIC mutant AA MSA gpw_distant	56.05319595336914
+PSIC mutant AA MSA structural	36.31464385986328
+Positional median dPSIC MSA gpw_distant	64.98744201660156
+Positional median dPSIC MSA structural	45.293968200683594
+Relative Sequence Position	14.407156944274902
+Sequence Position Number	41.19021224975586
+Total change	14.992393493652344
+Volume mean	8.264431953430176
+WeightSum	51.07849884033203
+WeightedOutflowValueFirstPass	22.644920349121094
+Wildtype AA	14.663407325744629
+Wildtype AA rate MSA gpw_close	19.143827438354492
+Wildtype AA rate MSA gpw_distant	39.14793014526367
+Wildtype AA rate MSA structural	137.00634765625
+Wildtype AA rate gapless MSA structural	20.046018600463867
+Window median dPSIC MSA gpw_distant	16.034421920776367
+Window median dPSIC MSA structural	16.390361785888672
+alpha	10.011345863342285
+b_factor	24.488990783691406
+cis_conformation	9.029996871948242
+cis_follower	10.692375183105469
+dPSIC MSA gpw_close	20.487558364868164
+dPSIC MSA gpw_distant	96.56884765625
+dPSIC MSA structural	42.07672119140625
+gemme_evolCombi MSA gpw_close	36.90510559082031
+gemme_evolCombi MSA gpw_distant	136.70883178710938
+gemme_evolInd MSA structural	132.88482666015625
+inter_chain_dist_weighted_rsa	12.601016998291016
+inter_link	8.422924995422363
+inter_ssbond	12.943686485290527
+intra_chain_dist_weighted_rsa	21.51301383972168
+intra_chain_hom_degree	11.455587387084961
+intra_chain_interactions_dist_weighted	16.195844650268555
+intra_chain_interactions_median	14.316360473632812
+intra_chain_ppi_degree	14.65392017364502
+intra_link	14.458362579345703
+kappa	13.03862190246582
+link_length	15.640113830566406
+location	139.20980834960938
+mc contact long presence	35.959228515625
+mc contact neighbor area	11.222396850585938
+mc contact neighbor presence	11.609560012817383
+mc contact short presence	13.095747947692871
+mc hbond neighbor presence	11.756209373474121
+mc hbond short count	15.888209342956543
+mc hydrophobic neighbor count	11.005729675292969
+mc ionic long count	10.433323860168457
+mc ionic neighbor count	7.813346862792969
+mc long degree	17.241928100585938
+mc neighbor degree	9.251358032226562
+mc pihydrogen long count	12.120121955871582
+mc pihydrogen neighbor presence	10.310064315795898
+mc pihydrogen short presence	11.884720802307129
+mc polar long count	12.878890991210938
+mc polar long presence	19.181623458862305
+mc polar neighbor count	7.777337074279785
+mc polar neighbor presence	13.048805236816406
+mc polar short presence	12.119675636291504
+mc weak_hbond long count	14.336883544921875
+mc weak_hbond neighbor count	9.696897506713867
+mc weak_hbond neighbor presence	10.834839820861816
+mc weak_hbond short count	10.285711288452148
+mc weak_polar long count	13.151206016540527
+mc weak_polar long presence	17.3817081451416
+mc weak_polar neighbor count	11.129673957824707
+mc weak_polar neighbor presence	9.77247142791748
+mc weak_polar short count	11.87723159790039
+mc weak_polar short presence	12.672398567199707
+mc_rsa_change_score	27.82558822631836
+modres	8.475401878356934
+phi	11.325496673583984
+sc contact long area	44.41773223876953
+sc contact long presence	49.027587890625
+sc contact neighbor area	9.51494026184082
+sc contact neighbor presence	14.775406837463379
+sc contact short area	11.425439834594727
+sc contact short presence	12.019381523132324
+sc disulfide long presence	16.386425018310547
+sc disulfide short presence	10.404471397399902
+sc hbond long count	14.513289451599121
+sc hbond neighbor count	27.156429290771484
+sc hbond neighbor presence	13.762903213500977
+sc hbond short presence	13.085145950317383
+sc hydrophobic long count	24.33552360534668
+sc hydrophobic long presence	93.18189239501953
+sc hydrophobic neighbor count	19.03972053527832
+sc hydrophobic neighbor presence	12.885645866394043
+sc hydrophobic short count	14.544188499450684
+sc hydrophobic short presence	28.225849151611328
+sc ionic long count	24.15205955505371
+sc ionic long presence	21.468433380126953
+sc ionic neighbor presence	20.525434494018555
+sc ionic short count	10.185259819030762
+sc ionic short presence	14.970752716064453
+sc neighbor degree	34.66571807861328
+sc pication long count	11.208124160766602
+sc pication long presence	14.379732131958008
+sc pication neighbor count	9.093704223632812
+sc pication short count	12.338435173034668
+sc pihydrogen long count	12.875268936157227
+sc pihydrogen long presence	13.36426830291748
+sc pihydrogen neighbor count	9.984705924987793
+sc pihydrogen neighbor presence	25.531429290771484
+sc pihydrogen short count	8.336065292358398
+sc pihydrogen short presence	10.509812355041504
+sc pipi_parallel long count	11.260116577148438
+sc pipi_parallel neighbor count	9.657958984375
+sc pipi_parallel short presence	10.641246795654297
+sc pipi_t long count	10.978270530700684
+sc pipi_t long presence	16.358400344848633
+sc pipi_t neighbor presence	13.845667839050293
+sc pipi_t short count	12.5458984375
+sc polar long count	14.999238967895508
+sc polar long presence	14.081212997436523
+sc polar neighbor count	9.56994342803955
+sc polar neighbor presence	15.118032455444336
+sc polar short presence	11.56786823272705
+sc weak_hbond long count	12.957247734069824
+sc weak_hbond long presence	20.026020050048828
+sc weak_hbond neighbor count	11.02122974395752
+sc weak_hbond neighbor presence	8.3623046875
+sc weak_hbond short count	18.617612838745117
+sc weak_polar long count	14.176156044006348
+sc weak_polar neighbor count	9.693253517150879
+sc weak_polar neighbor presence	11.726245880126953
+sc weak_polar short count	14.558557510375977
+sc weak_polar short presence	13.252663612365723
+sc_rsa_std	26.5211181640625
+sidechain_location	146.4549560546875
+sidechain_surface_value	86.16093444824219
+simple_class	13.891775131225586
+ssa	14.942237854003906
+ssbond_length	10.728750228881836
+structural_classification	87.72034454345703
+tco	13.456698417663574

@@ -3,7 +3,8 @@
 Spearman correlation per assay for every model in this folder (predictions_by_*.tsv) and the release model, with the
 evaluation of evaluations/generalization_vs_unsupervised_benchmark.py (the one of the release result 0.5018). Writes
 ablation_per_dms.tsv and ablation_summary.tsv into this folder, and the table of benchmarks/baseline.ods (mean
-Spearman; all features / no structural features / no evolutionary features; DataSAIL / random split).
+Spearman; all features / no structural features / no evolutionary features / no interaction features (XGBoost only);
+DataSAIL / random split).
 """
 import glob
 import os
@@ -84,7 +85,18 @@ def cell(label):
 
 
 print('Mean Spearman over the ProteinGym assays (as benchmarks/baseline.ods)')
-print('Model\tsplit\tAll feats\tNo structural\tNo Evo')
-print(f'LASSO\tDataSAIL\t{cell("LASSO")}\t{cell("LASSO_ablated")}\t{cell("LASSO_no_evo")}')
-print(f'LASSO\tRandom\t{cell("LASSO_random_split")}\t{cell("LASSO_ablated_random_split")}\t{cell("LASSO_no_evo_random_split")}')
-print(f'XGBoost\tDataSAIL\t{cell("XGBoost ot (release model)")}\t{cell("XGBoost_ot_ablated")}\t{cell("XGBoost_ot_no_evo")}')
+print('Model\tsplit\tAll feats\tNo structural\tNo Evo\tNo interaction')
+print(f'LASSO\tDataSAIL\t{cell("LASSO")}\t{cell("LASSO_ablated")}\t{cell("LASSO_no_evo")}\t{cell("LASSO_no_interaction")}')
+print(f'LASSO\tRandom\t{cell("LASSO_random_split")}\t{cell("LASSO_ablated_random_split")}\t{cell("LASSO_no_evo_random_split")}\t{cell("LASSO_no_interaction_random_split")}')
+print(f'XGBoost\tDataSAIL\t{cell("XGBoost ot (release model)")}\t{cell("XGBoost_ot_ablated")}\t{cell("XGBoost_ot_no_evo")}\t{cell("XGBoost_ot_no_interaction")}')
+
+# Assay by assay: the release model against every other model (wins and two-sided Wilcoxon signed-rank test)
+from scipy.stats import wilcoxon
+release = 'XGBoost ot (release model)'
+print('\nRelease model against\tassays\trelease better\tmean difference\tWilcoxon p')
+for label in runs:
+    if label == release:
+        continue
+    common = sorted(set(rhos[release]) & set(rhos[label]))
+    diff = [rhos[release][d][1] - rhos[label][d][1] for d in common]
+    print(f'{label}\t{len(common)}\t{sum(x > 0 for x in diff)}\t{mean(diff):.4f}\t{wilcoxon(diff).pvalue:.2g}')

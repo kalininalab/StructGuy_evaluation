@@ -8,3 +8,4 @@ LASSO_no_evo_random_split	217	0.4656	0.4750	0.4525
 LASSO_random_split	217	0.4843	0.5046	0.4701
 XGBoost_ot_ablated	217	0.5089	0.5187	0.4789
 XGBoost_ot_no_evo	217	0.5109	0.5122	0.4891
+XGBoost_ot_no_interaction	217	0.5346	0.5457	0.5092

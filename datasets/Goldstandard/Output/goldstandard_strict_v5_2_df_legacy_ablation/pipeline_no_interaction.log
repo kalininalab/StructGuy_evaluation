@@ -1,0 +1,7 @@
+9d9ea3433635810a865509805e8c1ba8  /home/agr18/venvs/structguy_legacy_lib/structguy/featureGenerator.py
+21e9f90a9a095f67465ffe3503066dc9  /home/agr18/venvs/structguy_legacy_lib/structguy/structguy_main.py
+build_model --no_interaction 2026-12-03 17:44:21
+EXIT CODE build_model --no_interaction: 0 2026-12-03 18:25:34
+predict StructGuy_trained_on_goldstandard_strict_v5_2_df_legacy_ot_no_interaction 2026-12-03 18:25:34
+EXIT CODE predict StructGuy_trained_on_goldstandard_strict_v5_2_df_legacy_ot_no_interaction: 0 2026-12-03 19:14:53
+DONE no_interaction 2026-12-03 19:14:53
