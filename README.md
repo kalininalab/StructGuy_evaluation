@@ -254,7 +254,9 @@ one GPU. To start from the processed feature tables instead, see the previous se
    (supervised), `make_clinvar_benchmark_lot.py` (clinical substitutions) and `make_feature_important_pies.py`
    (feature importance of the release model, from `goldstandard_strict_v5_2_df_legacy_filtered_features.tsv`, grouped
    with the feature categories of the release StructGuy: the structural-alignment MSA features count as structural
-   conservation, as in the ablation study).
+   conservation, as in the ablation study) and `make_both_tasks_scatter.py` (zero-shot Spearman against the ClinVar
+   ROC AUC for the models with both; the AUCs of the other models are ProteinGym's clinical leaderboard,
+   `proteingym_Summary_performance_clinical_substitutions_AUC.csv`).
 
 8. **Ablation study and LASSO baseline**, `datasets/Goldstandard/Output/goldstandard_strict_v5_2_df_legacy_ablation/`:
    `run_ablation_and_lasso.sh` trains the XGBoost models with `--ablation` and `--no_evo` and the six LASSO models, then
