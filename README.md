@@ -41,7 +41,13 @@ Per-assay values: `datasets/proteingym_substitutions_for_structguy/Output/protei
 (zero-shot, next to the newer StructGuy models and the ProteinGym zero-shot models) and
 `benchmarks/supervised/refit_cv_splits/goldstandard_strict_v5_2_df_legacy_ot/supervised_refit_benchmark_summary_20261202_165127.tsv`
 (supervised). The figures are in `plot_scripts/legacy_oct12/`, the predictions in `benchmarks/legacy_oct12/`
-(protein ID, SAV, predicted effect value, tree STD).
+(protein ID, SAV, predicted effect value, tree STD). `Tree STD` is the standard deviation of a variant's SHAP
+contributions over the features, averaged over the four boosters of the model; multi-SAV rows have none. The ProteinGym
+table was rebuilt with the fix after StructGuy 1.1.0 (structguy db27e71): 1.1.0 put the `Tree STD` of the 92,267
+single SAVs that were only measured as part of multi SAVs into the column as well, which shifted the values of all
+following rows, and the column `Error-STD-Correlation` of `protein_wise_results.tsv` in
+`datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217/` with them. The predicted
+values were not affected and did not change.
 
 #### Ablation study and LASSO baseline
 Mean Spearman over the 217 ProteinGym assays (zero-shot). The models are trained on `goldstandard_strict_v5_2_df` with the
@@ -168,8 +174,10 @@ project configuration into every subfolder (templates in `benchmarks/legacy_oct1
    ```
    The evaluation gives the released results: mean Spearman 0.5356 and median 0.5495 over 217 assays (2,465,046
    predicted rows), and a mean protein-wise ROC AUC of 0.9066 (pooled 0.9239, 1,798,909 rows). On one V100, the release
-   predictions took 1.7 hours for ProteinGym and 4.7 hours for ClinVar, most of it spent reading the tables. The column
-   `Tree STD` (the standard deviation over the trees) differs slightly between runs on the GPU.
+   predictions took 1.7 hours for ProteinGym and 4.7 hours for ClinVar, most of it spent reading the tables. A rerun
+   from the Zenodo files on a V100 (3 December 2026) reproduced every predicted value of both tables exactly. The
+   column `Tree STD` matches the released one for ClinVar; for ProteinGym it matches only with the STD fix after
+   StructGuy 1.1.0 (structguy db27e71), because 1.1.0 shifts it onto the wrong rows when a multi-SAV table is given.
 2. Supervised benchmark (GPU): `setup_reenact.sh` links the ProteinGym table into
    `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217/`, where the benchmark
    reads it. After the path replacement of setup step 5:
