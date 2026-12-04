@@ -74,13 +74,13 @@ written by `zero_shot_function_types.py` from `legacy217_vs_current_per_dms.tsv`
 Mean Spearman over the 217 ProteinGym assays (zero-shot). The models are trained on `goldstandard_strict_v5_2_df` with the
 same calls as the release model: XGBoost with `--ablation` (no structural features), `--no_evo` (no evolutionary
 features) or `--no_interaction` (no interaction features), and LASSO (`structguy build_lasso`) with all features,
-`--ablation` or `--no_evo`, each with the DataSAIL split of the release and with `--random_split`.
+`--ablation`, `--no_evo` or `--no_interaction`, each with the DataSAIL split of the release and with `--random_split`.
 
 | Model | Split | All features | No structural | No evolutionary | No interaction |
 |---|---|---|---|---|---|
 | XGBoost | DataSAIL | 0.5356 (release model) | 0.5089 | 0.5109 | 0.5346 |
-| LASSO | DataSAIL | 0.5016 | 0.4846 | 0.4782 | |
-| LASSO | Random | 0.4843 | 0.4871 | 0.4656 | |
+| LASSO | DataSAIL | 0.5016 | 0.4846 | 0.4782 | 0.5076 |
+| LASSO | Random | 0.4843 | 0.4871 | 0.4656 | 0.5035 |
 
 "No structural" drops the structural-alignment MSA features as well: they count as structural features, although
 they come from PSIC and GEMME. "No evolutionary" keeps them. Assay by assay, the release model is better than every
@@ -91,11 +91,18 @@ ions, metals, sugars, DNA, RNA and peptides): 534 of the feature table's columns
 model kept after its feature filter. The model without them keeps 157 features, and its result hardly differs:
 mean Spearman 0.5346 against 0.5356 (median 0.5457 against 0.5495). The release model is better on 115 of the 217
 assays (Wilcoxon p = 0.23, mean difference 0.0011). On these assays, the interaction features add nothing measurable
-to the zero-shot prediction. `--no_interaction` is in the StructGuy branch `legacy_oct12` after release 1.1.0
+to the zero-shot prediction. The LASSO models even gain from leaving them out: 0.5076 against 0.5016 (DataSAIL split,
+better on 142 of the 217 assays, Wilcoxon p = 5e-8) and 0.5035 against 0.4843 (random split, better on 158, p = 2e-11).
+Their many sparse contact counts seem to cost a linear model more than they add. All three models were checked to
+contain no interaction feature: the 534 columns are empty in their processed training tables, no booster of the
+XGBoost model splits on one, and no LASSO coefficient of one is nonzero. In the release model, the interaction
+features make 7 to 17 % of the splits but only 2 to 7 % of the total gain per booster (XGBoost `total_gain`); the
+feature importance pies show the mean gain per split summed over the features (`gain` of the first booster), where
+they reach 32 %. `--no_interaction` is in the StructGuy branch `legacy_oct12` after release 1.1.0
 (structguy 113f2d1). Per assay: `ablation_per_dms.tsv` in
 `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/`; `ablation_summary.tsv`
-next to it has the mean and median of every model, and `compare_ablation.py` prints the per-assay comparison with the
-release model.
+next to it has the mean and median of every model, and `compare_ablation.py` prints the per-assay comparisons with the
+release model and of every ablated model with the model of the same method and split with all features.
 
 #### Leakage of the earlier goldstandard
 `goldstandard_strict_v5_df`, the goldstandard of the earlier StructGuy models, contained entries similar to ProteinGym
@@ -302,6 +309,8 @@ one GPU. To start from the processed feature tables instead, see the previous se
    predicts the 217 assays with all of them. With `--overwrite`, every run parses the unprocessed feature table of the
    release with its filter and writes its own processed tables. The release run moved the three `--random_split` LASSO
    fits to a second machine (`run_lasso_pluto.sh`, `run_lasso_mickey_rest.sh`; `pipeline.log`, `pipeline_pluto.log`).
+   `run_lasso_no_interaction.sh` fits the two LASSO models with `--no_interaction` in parallel on two machines and predicts with
+   them (`pipeline_lasso_no_interaction_pluto.log`, `pipeline_lasso_no_interaction_mickey.log`).
    `run_no_interaction_mickey.sh` trains and predicts the XGBoost model with `--no_interaction` (StructGuy branch
    `legacy_oct12` at 113f2d1 or later; `pipeline_no_interaction.log`).
    `compare_ablation.py` in `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/`

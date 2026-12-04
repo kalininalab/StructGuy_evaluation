@@ -1,0 +1,67 @@
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217/predictions_by_goldstandard_strict_v5_2_df_legacy_ot.tsv
+Added 0 identical sequence aliases to the StructGuy predictions
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/predictions_by_LASSO_goldstandard_strict_v5_2_df_legacy.tsv
+Added 0 identical sequence aliases to the StructGuy predictions
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/predictions_by_LASSO_goldstandard_strict_v5_2_df_legacy_ablated.tsv
+Added 0 identical sequence aliases to the StructGuy predictions
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/predictions_by_LASSO_goldstandard_strict_v5_2_df_legacy_ablated_random_split.tsv
+Added 0 identical sequence aliases to the StructGuy predictions
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/predictions_by_LASSO_goldstandard_strict_v5_2_df_legacy_no_evo.tsv
+Added 0 identical sequence aliases to the StructGuy predictions
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/predictions_by_LASSO_goldstandard_strict_v5_2_df_legacy_no_evo_random_split.tsv
+Added 0 identical sequence aliases to the StructGuy predictions
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/predictions_by_LASSO_goldstandard_strict_v5_2_df_legacy_no_interaction.tsv
+Added 0 identical sequence aliases to the StructGuy predictions
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/predictions_by_LASSO_goldstandard_strict_v5_2_df_legacy_no_interaction_random_split.tsv
+Added 0 identical sequence aliases to the StructGuy predictions
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/predictions_by_LASSO_goldstandard_strict_v5_2_df_legacy_random_split.tsv
+Added 0 identical sequence aliases to the StructGuy predictions
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/predictions_by_goldstandard_strict_v5_2_df_legacy_ot_ablated.tsv
+Added 0 identical sequence aliases to the StructGuy predictions
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/predictions_by_goldstandard_strict_v5_2_df_legacy_ot_no_evo.tsv
+Added 0 identical sequence aliases to the StructGuy predictions
+Call of calculate_structguy_performance: /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217_ablation/predictions_by_goldstandard_strict_v5_2_df_legacy_ot_no_interaction.tsv
+Added 0 identical sequence aliases to the StructGuy predictions
+Model	N DMS	Mean rho	Median rho	Mean of function-type means
+XGBoost ot (release model)	217	0.5356	0.5495	0.5107
+LASSO	217	0.5016	0.5132	0.4898
+LASSO_ablated	217	0.4846	0.5038	0.4672
+LASSO_ablated_random_split	217	0.4871	0.5073	0.4679
+LASSO_no_evo	217	0.4782	0.4887	0.4691
+LASSO_no_evo_random_split	217	0.4656	0.4750	0.4525
+LASSO_no_interaction	217	0.5076	0.5173	0.4956
+LASSO_no_interaction_random_split	217	0.5035	0.5189	0.4883
+LASSO_random_split	217	0.4843	0.5046	0.4701
+XGBoost_ot_ablated	217	0.5089	0.5187	0.4789
+XGBoost_ot_no_evo	217	0.5109	0.5122	0.4891
+XGBoost_ot_no_interaction	217	0.5346	0.5457	0.5092
+
+Mean Spearman over the ProteinGym assays (as benchmarks/baseline.ods)
+Model	split	All feats	No structural	No Evo	No interaction
+LASSO	DataSAIL	0.5016	0.4846	0.4782	0.5076
+LASSO	Random	0.4843	0.4871	0.4656	0.5035
+XGBoost	DataSAIL	0.5356	0.5089	0.5109	0.5346
+
+Release model against	assays	release better	mean difference	Wilcoxon p
+LASSO	217	171	0.0340	7.8e-15
+LASSO_ablated	217	151	0.0510	1.8e-11
+LASSO_ablated_random_split	217	151	0.0486	1.4e-10
+LASSO_no_evo	217	183	0.0575	2.6e-20
+LASSO_no_evo_random_split	217	185	0.0701	3.6e-23
+LASSO_no_interaction	217	167	0.0281	2.2e-12
+LASSO_no_interaction_random_split	217	168	0.0321	4.5e-13
+LASSO_random_split	217	177	0.0513	4.2e-18
+XGBoost_ot_ablated	217	143	0.0267	5.2e-08
+XGBoost_ot_no_evo	217	165	0.0248	2.2e-15
+XGBoost_ot_no_interaction	217	115	0.0011	0.23
+
+Ablated model against all features	assays	all features better	mean difference	Wilcoxon p
+LASSO_ablated vs LASSO	217	132	0.0170	0.00011
+LASSO_ablated_random_split vs LASSO_random_split	217	108	-0.0028	0.85
+LASSO_no_evo vs LASSO	217	142	0.0234	2.1e-07
+LASSO_no_evo_random_split vs LASSO_random_split	217	145	0.0187	1.4e-08
+LASSO_no_interaction vs LASSO	217	74	-0.0060	4.9e-08
+LASSO_no_interaction_random_split vs LASSO_random_split	217	59	-0.0192	1.9e-11
+XGBoost_ot_ablated vs XGBoost ot (release model)	217	143	0.0267	5.2e-08
+XGBoost_ot_no_evo vs XGBoost ot (release model)	217	165	0.0248	2.2e-15
+XGBoost_ot_no_interaction vs XGBoost ot (release model)	217	115	0.0011	0.23

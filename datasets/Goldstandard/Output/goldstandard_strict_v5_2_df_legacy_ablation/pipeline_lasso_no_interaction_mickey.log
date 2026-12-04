@@ -1,0 +1,14 @@
+137131b7e95c4b2180d5d8a64c44beef  /home/agr18/venvs/structguy_legacy_lib/structguy/baseline.py
+9d9ea3433635810a865509805e8c1ba8  /home/agr18/venvs/structguy_legacy_lib/structguy/featureGenerator.py
+21e9f90a9a095f67465ffe3503066dc9  /home/agr18/venvs/structguy_legacy_lib/structguy/structguy_main.py
+build_lasso --no_interaction --random_split (wibi-mickey) 2026-12-03 23:11:30
+EXIT CODE build_lasso --no_interaction --random_split: 0 2026-12-04 07:59:27
+-rw-r--r--. 1 agr18 domänen-benutzer 1055923 Dec  4 07:59 /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/Goldstandard/Output/goldstandard_strict_v5_2_df_legacy_ablation/StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_no_interaction_random_split.dump
+waiting for the DataSAIL fit (pluto) 2026-12-04 07:59:27
+predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_no_interaction 2026-12-04 10:09:27
+EXIT CODE predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_no_interaction: 0 2026-12-04 10:47:24
+INFO:structguy.structguy_main:Protein-wise mean Spearman: 0.5075615237378891
+predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_no_interaction_random_split 2026-12-04 10:47:24
+EXIT CODE predict_lasso StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_no_interaction_random_split: 0 2026-12-04 11:25:34
+INFO:structguy.structguy_main:Protein-wise mean Spearman: 0.5036733291818352
+ALL DONE 2026-12-04 11:25:34

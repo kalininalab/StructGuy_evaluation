@@ -3,7 +3,7 @@
 Spearman correlation per assay for every model in this folder (predictions_by_*.tsv) and the release model, with the
 evaluation of evaluations/generalization_vs_unsupervised_benchmark.py (the one of the release result 0.5018). Writes
 ablation_per_dms.tsv and ablation_summary.tsv into this folder, and the table of benchmarks/baseline.ods (mean
-Spearman; all features / no structural features / no evolutionary features / no interaction features (XGBoost only);
+Spearman; all features / no structural features / no evolutionary features / no interaction features;
 DataSAIL / random split).
 """
 import glob
@@ -100,3 +100,14 @@ for label in runs:
     common = sorted(set(rhos[release]) & set(rhos[label]))
     diff = [rhos[release][d][1] - rhos[label][d][1] for d in common]
     print(f'{label}\t{len(common)}\t{sum(x > 0 for x in diff)}\t{mean(diff):.4f}\t{wilcoxon(diff).pvalue:.2g}')
+
+# Assay by assay: every ablated model against the model with all features of the same method and split
+print('\nAblated model against all features\tassays\tall features better\tmean difference\tWilcoxon p')
+for label in runs:
+    for kind in ('_ablated', '_no_evo', '_no_interaction'):
+        if kind not in label:
+            continue
+        full = release if label.startswith('XGBoost') else label.replace(kind, '')
+        common = sorted(set(rhos[full]) & set(rhos[label]))
+        diff = [rhos[full][d][1] - rhos[label][d][1] for d in common]
+        print(f'{label} vs {full}\t{len(common)}\t{sum(x > 0 for x in diff)}\t{mean(diff):.4f}\t{wilcoxon(diff).pvalue:.2g}')

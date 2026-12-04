@@ -1,0 +1,7 @@
+137131b7e95c4b2180d5d8a64c44beef  /home/agr18/venvs/structguy_legacy_lib/structguy/baseline.py
+9d9ea3433635810a865509805e8c1ba8  /home/agr18/venvs/structguy_legacy_lib/structguy/featureGenerator.py
+21e9f90a9a095f67465ffe3503066dc9  /home/agr18/venvs/structguy_legacy_lib/structguy/structguy_main.py
+build_lasso --no_interaction  (wibi-pluto) 2026-12-03 23:09:03
+EXIT CODE build_lasso --no_interaction : 0 2026-12-04 10:08:40
+-rw-r--r--. 1 agr18 domänen-benutzer 10540346 Dec  4 10:08 /wibicomfs/STBS/alex/StructGuy_evaluation/datasets/Goldstandard/Output/goldstandard_strict_v5_2_df_legacy_ablation/StructGuy_LASSO_trained_on_goldstandard_strict_v5_2_df_legacy_no_interaction.dump
+DATASAIL FIT DONE 2026-12-04 10:08:40
