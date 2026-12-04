@@ -49,6 +49,27 @@ following rows, and the column `Error-STD-Correlation` of `protein_wise_results.
 `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217/` with them. The predicted
 values were not affected and did not change.
 
+#### Zero-shot ProteinGym benchmark per function type
+Mean Spearman per ProteinGym function type (number of assays in brackets) over the 217 assays, for StructGuy and the
+ProteinGym zero-shot models, with the same evaluation for every model. Sorted by the mean over all assays.
+
+| Model | Activity (43) | Binding (13) | Expression (18) | OrganismalFitness (77) | Stability (66) | Mean of function-type means | Mean |
+|---|---|---|---|---|---|---|---|
+| VenusREM | 0.504 | 0.456 | 0.533 | 0.469 | 0.650 | 0.5225 | 0.5357 |
+| **StructGuy** | **0.513** | **0.417** | **0.493** | **0.479** | **0.651** | **0.5107** | **0.5356** |
+| ProSST | 0.457 | 0.478 | 0.507 | 0.431 | 0.652 | 0.5048 | 0.5123 |
+| ESCOTT | 0.503 | 0.379 | 0.469 | 0.473 | 0.557 | 0.4761 | 0.4985 |
+| PoET | 0.501 | 0.384 | 0.466 | 0.482 | 0.519 | 0.4704 | 0.4898 |
+| VespaG | 0.498 | 0.363 | 0.456 | 0.455 | 0.533 | 0.4609 | 0.4817 |
+| TranceptEVE-L | 0.492 | 0.359 | 0.457 | 0.466 | 0.500 | 0.4550 | 0.4745 |
+| GEMME | 0.485 | 0.368 | 0.438 | 0.456 | 0.519 | 0.4533 | 0.4743 |
+| SaProt | 0.466 | 0.371 | 0.488 | 0.388 | 0.592 | 0.4610 | 0.4728 |
+| EVE | 0.464 | 0.354 | 0.404 | 0.449 | 0.487 | 0.4317 | 0.4542 |
+| ESM1b | 0.436 | 0.281 | 0.406 | 0.368 | 0.500 | 0.3983 | 0.4196 |
+
+Table: `zero_shot_function_types.tsv` in `datasets/proteingym_substitutions_for_structguy/Output/proteingym_substitutions_legacy_217/`,
+written by `zero_shot_function_types.py` from `legacy217_vs_current_per_dms.tsv`.
+
 #### Ablation study and LASSO baseline
 Mean Spearman over the 217 ProteinGym assays (zero-shot). The models are trained on `goldstandard_strict_v5_2_df` with the
 same calls as the release model: XGBoost with `--ablation` (no structural features), `--no_evo` (no evolutionary
@@ -235,6 +256,7 @@ one GPU. To start from the processed feature tables instead, see the previous se
    mean target value of the group and the function type of one assay. `build_217_assay_table.py` and
    `build_217_assay_multi_savs.py` split them again: every assay gets its own rows, its own measured targets and its own
    function type. `compare_legacy217_vs_current.py` computes the per-assay Spearman correlations.
+   `zero_shot_function_types.py` turns them into the table per function type.
    `run_production_zero_shot.sh` runs steps 3 and 4 in order: predict, split, predict the 217 assays, compare. The
    release predictions come from `run_production_repredict.sh`, which repeats the prediction of the 217 assays with the
    fix of StructGuy c5a194e on the same processed table. `run_predict_and_supervised.sh` is the call of the first
